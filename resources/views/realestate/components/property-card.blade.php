@@ -28,6 +28,8 @@
             'https://unityhomes.co.ke/wp-content/uploads/2026/06/Silver-Hill_exterior_neighbourhood-view_web_header.webp',
             'https://unityhomes.co.ke/wp-content/uploads/2026/01/Silver-Hill-Clubhouse-Aerial-Shot-1024x576.webp',
             'https://unityhomes.co.ke/wp-content/uploads/2026/06/Silver-Hill_Front-view_i_web_header.webp',
+            'https://unityhomes.co.ke/wp-content/uploads/2026/06/Silver-Hill_Staircase-1024x1024.webp',
+            'https://unityhomes.co.ke/wp-content/uploads/2026/01/Silver-Hill-Aerial-view-render-scaled.webp',
         ],
     ];
     $dev = $property->property_type ?? 'Jabali Towers';

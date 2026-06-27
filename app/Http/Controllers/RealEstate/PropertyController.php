@@ -33,9 +33,12 @@ class PropertyController extends Controller
         return view('realestate.pages.properties', compact('properties'));
     }
 
-    public function show(Property $property)
+    public function show($identifier)
     {
-        $property->load('images');
+        $property = Property::with('images')
+            ->where('id', $identifier)
+            ->orWhere('slug', $identifier)
+            ->firstOrFail();
 
         $relatedProperties = Property::with('images')
             ->where('id', '!=', $property->id)

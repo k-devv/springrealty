@@ -7,6 +7,7 @@
 
 @section('content')
     @include('realestate.components.homepage.hero')
+    @include('realestate.components.homepage.developers-logos')
     @include('realestate.components.homepage.about')
     @include('realestate.components.homepage.categories')
     @include('realestate.components.homepage.featured-properties', ['properties' => $properties])

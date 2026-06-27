@@ -1,7 +1,7 @@
 @extends('realestate.layout.app')
 
 @section('seoTitle', 'About Spring Realty | Tatu City Property Specialists')
-@section('seoDescription', 'Spring Realty is a specialist property consultancy in Tatu City, Nairobi. We help buyers find premium homes in Kenya\'s first Special Economic Zone — Jabali Towers, Porini Point, NEXT Amani, 156 Elara, and Kijani Ridge.')
+@section('seoDescription', 'Spring Realty is a specialist property consultancy in Tatu City, Nairobi. We help buyers find premium homes in Kenya\'s first Special Economic Zone — Jabali Towers, Porini Point, NEXT Amani, 156 Elara, Kijani Ridge, and Silverhill.')
 @section('seoUrl', 'https://springreallty.com/about')
 
 @section('content')
@@ -96,6 +96,15 @@
                     <div class="p-5">
                         <h3 class="font-bold text-lg mb-1">Kijani Ridge</h3>
                         <p class="text-sm text-slate-500">Premium Villas</p>
+                    </div>
+                </a>
+                <a href="{{ route('properties.index', ['development' => 'Silverhill']) }}" class="group block bg-white rounded-3xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://unityhomes.co.ke/wp-content/uploads/2026/01/Silver-Hill-Aerial-view-render-scaled.webp" alt="Silverhill" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg mb-1">Silverhill</h3>
+                        <p class="text-sm text-slate-500">Georgian Townhouses by Unity Homes</p>
                     </div>
                 </a>
             </div>

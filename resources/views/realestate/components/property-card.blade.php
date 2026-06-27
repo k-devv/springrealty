@@ -24,6 +24,11 @@
             'https://www.tatucity.com/wp-content/uploads/WhatsApp-Image-2024-10-30-at-22.14.11-3-1600x900.jpeg',
             'https://www.tatucity.com/wp-content/uploads/Kijani-Ridge-R223-Twilight-Shot-1600x900.jpeg',
         ],
+        'Silverhill' => [
+            'https://unityhomes.co.ke/wp-content/uploads/2026/06/Silver-Hill_exterior_neighbourhood-view_web_header.webp',
+            'https://unityhomes.co.ke/wp-content/uploads/2026/01/Silver-Hill-Clubhouse-Aerial-Shot-1024x576.webp',
+            'https://unityhomes.co.ke/wp-content/uploads/2026/06/Silver-Hill_Front-view_i_web_header.webp',
+        ],
     ];
     $dev = $property->property_type ?? 'Jabali Towers';
     $images = $developmentImages[$dev] ?? $developmentImages['Jabali Towers'];

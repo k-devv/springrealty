@@ -14,7 +14,7 @@
                 <p class="text-slate-400 text-sm">Businesses Open</p>
             </div>
             <div class="text-center">
-                <p class="text-4xl md:text-5xl font-bold text-white mb-1">5</p>
+                <p class="text-4xl md:text-5xl font-bold text-white mb-1">6</p>
                 <p class="text-slate-400 text-sm">Premium Developments</p>
             </div>
         </div>

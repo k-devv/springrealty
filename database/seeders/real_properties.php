@@ -302,7 +302,71 @@ $kijani = [
     ],
 ];
 
-$all = array_merge($jabali, $amani, $porini, $elara, $kijani);
+// Silverhill
+$silverhill = [
+    [
+        'title' => 'Silverhill — 3 Bedroom Townhouse',
+        'description' => 'Thoughtfully designed Georgian-style townhouse within Tatu City. 218 sqm of refined living with private master floor, stone countertops, built-in Bosch appliances, and private garden. Solar water heating and dedicated utility room included.',
+        'price' => 36900000,
+        'status' => 'for_sale',
+        'address' => 'Silverhill, Tatu City, Kiambu County',
+        'city' => 'Tatu City',
+        'property_type' => 'Silverhill',
+        'unit_type' => 'townhouse',
+        'developer' => 'Unity Homes',
+        'bedrooms' => 3,
+        'bathrooms' => 3,
+        'square_feet' => 2347,
+        'size_sqm' => 218.00,
+        'completion_date' => 'Q2 2028',
+        'payment_plan' => '12, 24, or 36 month plans. Up to KES 7.2M cash discount for early payment.',
+        'key_features' => 'Georgian-style facades|Private master floor|Stone countertops|Built-in Bosch appliances|Solar water heating|Private garden|Open-plan living|Dedicated utility room',
+        'featured' => false,
+        'is_featured_development' => false,
+    ],
+    [
+        'title' => 'Silverhill — 4 Bedroom Townhouse',
+        'description' => 'Spacious 4-bedroom Georgian-style townhouse spanning 231 sqm across three floors. Extended unit with larger living and dining room, extended master balcony, and generous backyard ranging 53-92 sqm.',
+        'price' => 42000000,
+        'status' => 'for_sale',
+        'address' => 'Silverhill, Tatu City, Kiambu County',
+        'city' => 'Tatu City',
+        'property_type' => 'Silverhill',
+        'unit_type' => 'townhouse',
+        'developer' => 'Unity Homes',
+        'bedrooms' => 4,
+        'bathrooms' => 4,
+        'square_feet' => 2487,
+        'size_sqm' => 231.00,
+        'completion_date' => 'Q2 2028',
+        'payment_plan' => '12, 24, or 36 month plans. Up to KES 7.2M cash discount for early payment.',
+        'key_features' => 'Extended unit|Georgian-style design|Private master floor|Stone countertops|Built-in Bosch appliances|Solar water heating|Private backyard 53-92 sqm|Open-plan living',
+        'featured' => false,
+        'is_featured_development' => false,
+    ],
+    [
+        'title' => 'Silverhill — 3 Bedroom Townhouse with Study/DSQ',
+        'description' => 'Classic 3-bedroom townhouse with flexible ground floor layout — choose between a study or DSQ. 218 sqm of Georgian-inspired living with tree-lined streets and proximity to Tatu City Wildlife Sanctuary.',
+        'price' => 38500000,
+        'status' => 'for_sale',
+        'address' => 'Silverhill, Tatu City, Kiambu County',
+        'city' => 'Tatu City',
+        'property_type' => 'Silverhill',
+        'unit_type' => 'townhouse',
+        'developer' => 'Unity Homes',
+        'bedrooms' => 3,
+        'bathrooms' => 3,
+        'square_feet' => 2347,
+        'size_sqm' => 218.00,
+        'completion_date' => 'Q2 2028',
+        'payment_plan' => '12, 24, or 36 month plans. Up to KES 7.2M cash discount for early payment.',
+        'key_features' => 'Flexible study/DSQ option|Georgian-style facades|Private master floor|Stone countertops|Built-in Bosch appliances|Solar water heating|Private garden|Near Wildlife Sanctuary',
+        'featured' => false,
+        'is_featured_development' => false,
+    ],
+];
+
+$all = array_merge($jabali, $amani, $porini, $elara, $kijani, $silverhill);
 
 foreach ($all as $p) {
     DB::table('properties')->insert(array_merge($p, ['created_at' => now(), 'updated_at' => now()]));

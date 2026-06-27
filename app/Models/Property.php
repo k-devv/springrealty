@@ -4,11 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class Property extends Model
 {
     protected $fillable = [
         'title',
+        'slug',
         'description',
         'price',
         'address',
@@ -40,6 +42,42 @@ class Property extends Model
         'is_featured_development' => 'boolean',
         'key_features' => 'array',
     ];
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($property) {
+            if (empty($property->slug)) {
+                $property->slug = static::generateUniqueSlug($property->title);
+            }
+        });
+
+        static::updating(function ($property) {
+            if ($property->isDirty('title') && empty($property->slug)) {
+                $property->slug = static::generateUniqueSlug($property->title);
+            }
+        });
+    }
+
+    protected static function generateUniqueSlug($title)
+    {
+        $slug = Str::slug($title);
+        $originalSlug = $slug;
+        $counter = 1;
+
+        while (static::where('slug', $slug)->exists()) {
+            $slug = $originalSlug . '-' . $counter;
+            $counter++;
+        }
+
+        return $slug;
+    }
+
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
 
     public function images(): HasMany
     {

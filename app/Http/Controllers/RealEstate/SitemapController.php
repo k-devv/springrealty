@@ -36,7 +36,7 @@ class SitemapController extends Controller
         // Property pages
         foreach ($properties as $property) {
             $xml .= '<url>';
-            $xml .= '<loc>' . $baseUrl . '/properties/' . $property->id . '</loc>';
+            $xml .= '<loc>' . $baseUrl . '/properties/' . $property->slug . '</loc>';
             $xml .= '<lastmod>' . $property->updated_at->toIso8601String() . '</lastmod>';
             $xml .= '<changefreq>weekly</changefreq>';
             $xml .= '<priority>0.9</priority>';

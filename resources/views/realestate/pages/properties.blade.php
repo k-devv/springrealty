@@ -2,12 +2,12 @@
 
 @php
     $dev = request('development', request('type'));
-    $devNames = ['Jabali Towers', 'Porini Point', 'NEXT Amani', '156 Elara', 'Kijani Ridge'];
+    $devNames = ['Jabali Towers', 'Porini Point', 'NEXT Amani', '156 Elara', 'Kijani Ridge', 'Silverhill'];
     $isActiveDev = in_array($dev, $devNames);
 @endphp
 
 @section('seoTitle', $isActiveDev ? $dev . ' Properties | Spring Realty' : 'Browse Properties | Spring Realty — Tatu City')
-@section('seoDescription', $isActiveDev ? 'Explore all available properties in ' . $dev . ', Tatu City. Floor plans, pricing, and payment plans.' : 'Browse premium properties in Tatu City, Nairobi. Filter by development, unit type, and status. Jabali Towers, Porini Point, NEXT Amani, 156 Elara, Kijani Ridge.')
+@section('seoDescription', $isActiveDev ? 'Explore all available properties in ' . $dev . ', Tatu City. Floor plans, pricing, and payment plans.' : 'Browse premium properties in Tatu City, Nairobi. Filter by development, unit type, and status. Jabali Towers, Porini Point, NEXT Amani, 156 Elara, Kijani Ridge, Silverhill.')
 @section('seoUrl', url()->current())
 
 @section('content')

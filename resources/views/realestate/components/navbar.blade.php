@@ -32,6 +32,10 @@
                         <span class="font-medium">Kijani Ridge</span>
                         <span class="block text-xs text-slate-400 mt-0.5">Premium Villas</span>
                     </a>
+                    <a href="{{ route('properties.index', ['development' => 'Silverhill']) }}" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">
+                        <span class="font-medium">Silverhill</span>
+                        <span class="block text-xs text-slate-400 mt-0.5">Georgian Townhouses by Unity Homes</span>
+                    </a>
                     <div class="border-t border-slate-100 mt-1 pt-1">
                         <a href="{{ route('properties.index') }}" class="block px-4 py-2.5 text-sm font-medium text-slate-500 hover:bg-slate-50 transition-colors">All Properties</a>
                     </div>
@@ -114,6 +118,7 @@
                 <a href="{{ route('properties.index', ['development' => 'NEXT Amani']) }}" class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 rounded-xl text-sm transition-colors">NEXT Amani</a>
                 <a href="{{ route('properties.index', ['development' => '156 Elara']) }}" class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 rounded-xl text-sm transition-colors">156 Elara</a>
                 <a href="{{ route('properties.index', ['development' => 'Kijani Ridge']) }}" class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 rounded-xl text-sm transition-colors">Kijani Ridge</a>
+                <a href="{{ route('properties.index', ['development' => 'Silverhill']) }}" class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 rounded-xl text-sm transition-colors">Silverhill</a>
                 <a href="{{ route('about') }}" class="flex items-center gap-3 px-4 py-3 text-slate-700 hover:bg-slate-50 rounded-xl font-medium transition-colors">About</a>
                 <a href="{{ route('contact') }}" class="flex items-center gap-3 px-4 py-3 text-slate-700 hover:bg-slate-50 rounded-xl font-medium transition-colors">Contact</a>
                 @auth

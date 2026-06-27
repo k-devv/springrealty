@@ -15,12 +15,12 @@
                     Tatu City is a 5,000-acre Special Economic Zone just 30 minutes from Nairobi CBD. Home to 6,000+ residents, 110+ businesses, Wellington College, Nova Pioneer, and Crawford International. It's where Kenya's future is being built.
                 </p>
                 <p class="text-slate-500 leading-relaxed mb-8">
-                    Spring Realty gives you exclusive access to Jabali Towers, Porini Point, NEXT Amani, 156 Elara, and Kijani Ridge — each development offering something unique, from wildlife sanctuary views to serviced plots with dam access.
+                    Spring Realty gives you exclusive access to Jabali Towers, Porini Point, NEXT Amani, 156 Elara, Kijani Ridge, and Silverhill — each development offering something unique, from wildlife sanctuary views to Georgian-style townhouses.
                 </p>
                 <div class="grid grid-cols-3 gap-4 mb-8">
                     <div class="bg-white rounded-2xl border border-slate-100 p-4 text-center">
                         <p class="text-2xl font-bold">14</p>
-                        <p class="text-xs text-slate-400 font-medium">Premium units across 5 developments</p>
+                        <p class="text-xs text-slate-400 font-medium">Premium units across 6 developments</p>
                     </div>
                     <div class="bg-white rounded-2xl border border-slate-100 p-4 text-center">
                         <p class="text-2xl font-bold">KES 6M</p>

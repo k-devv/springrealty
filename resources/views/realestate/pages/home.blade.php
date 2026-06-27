@@ -1,7 +1,7 @@
 @extends('realestate.layout.app')
 
 @section('seoTitle', 'Spring Realty | Tatu City Property Specialists — Luxury Homes in Nairobi')
-@section('seoDescription', 'Premium properties in Tatu City, Nairobi. Luxury apartments at Jabali Towers from KES 6.1M, safari-inspired Porini Point, modern NEXT Amani, exclusive 156 Elara townhouses, and Kijani Ridge villas. Kenya\'s first SEZ.')
+@section('seoDescription', 'Premium properties in Tatu City, Nairobi. Luxury apartments at Jabali Towers from KES 6.1M, safari-inspired Porini Point, modern NEXT Amani, exclusive 156 Elara townhouses, Kijani Ridge villas, and Silverhill Georgian townhouses. Kenya\'s first SEZ.')
 @section('seoImage', 'https://jabalitowers.com/wp-content/uploads/2025/11/jpeg-optimizer_residenceimg.png')
 @section('seoUrl', 'https://springreallty.com/')
 
@@ -36,7 +36,7 @@ $jsonLd = [
             '@type' => 'City',
             'name' => 'Nairobi',
         ],
-        'knowsAbout' => ['Tatu City', 'Jabali Towers', 'Porini Point', 'NEXT Amani', '156 Elara', 'Kijani Ridge'],
+        'knowsAbout' => ['Tatu City', 'Jabali Towers', 'Porini Point', 'NEXT Amani', '156 Elara', 'Kijani Ridge', 'Silverhill'],
     ],
     [
         '@context' => 'https://schema.org',

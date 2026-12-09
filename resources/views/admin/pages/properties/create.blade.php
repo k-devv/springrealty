@@ -29,7 +29,7 @@
                             <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5 block">Development</label>
                             <select name="property_type" class="w-full bg-slate-50 border-0 rounded-2xl px-5 py-3 text-sm outline-none focus:ring-2 focus:ring-slate-200">
                                 <option value="">Select development</option>
-                                @foreach(['Jabali Towers', 'Porini Point', 'NEXT Amani', '156 Elara', 'Kijani Ridge', 'Silverhill'] as $dev)
+                                @foreach(['Jabali Towers', 'Porini Point', 'NEXT Amani', '156 Elara', 'Kijani Ridge', 'Silverhill', 'Unity Parkside'] as $dev)
                                     <option value="{{ $dev }}" {{ old('property_type') == $dev ? 'selected' : '' }}>{{ $dev }}</option>
                                 @endforeach
                                 <option value="custom" {{ old('property_type') == 'custom' ? 'selected' : '' }}>Other (type below)</option>

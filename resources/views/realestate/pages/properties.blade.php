@@ -2,7 +2,7 @@
 
 @php
     $dev = request('development', request('type'));
-    $devNames = ['Jabali Towers', 'Porini Point', 'NEXT Amani', '156 Elara', 'Kijani Ridge', 'Silverhill'];
+    $devNames = ['Jabali Towers', 'Porini Point', 'NEXT Amani', '156 Elara', 'Kijani Ridge', 'Silverhill', 'Unity Parkside'];
     $isActiveDev = in_array($dev, $devNames);
 @endphp
 

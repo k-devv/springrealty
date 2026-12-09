@@ -28,6 +28,7 @@
                     <li><a href="{{ route('properties.index', ['development' => '156 Elara']) }}" class="text-slate-500 hover:text-slate-900 transition-colors text-sm">156 Elara</a></li>
                     <li><a href="{{ route('properties.index', ['development' => 'Kijani Ridge']) }}" class="text-slate-500 hover:text-slate-900 transition-colors text-sm">Kijani Ridge</a></li>
                     <li><a href="{{ route('properties.index', ['development' => 'Silverhill']) }}" class="text-slate-500 hover:text-slate-900 transition-colors text-sm">Silverhill</a></li>
+                    <li><a href="{{ route('properties.index', ['development' => 'Unity Parkside']) }}" class="text-slate-500 hover:text-slate-900 transition-colors text-sm">Unity Parkside</a></li>
                 </ul>
             </div>
 

@@ -1,5 +1,5 @@
 @php
-    $developments = ['Jabali Towers', 'Porini Point', 'NEXT Amani', '156 Elara', 'Kijani Ridge', 'Silverhill'];
+    $developments = ['Jabali Towers', 'Porini Point', 'NEXT Amani', '156 Elara', 'Kijani Ridge', 'Silverhill', 'Unity Parkside'];
     $unitTypes = ['studio', '1-bedroom', '2-bedroom', '3-bedroom', 'duplex', 'penthouse', 'townhouse', 'plot'];
 @endphp
 

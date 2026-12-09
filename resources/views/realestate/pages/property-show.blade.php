@@ -40,6 +40,13 @@
             'https://unityhomes.co.ke/wp-content/uploads/2026/06/Silver-Hill_Staircase-1024x1024.webp',
             'https://unityhomes.co.ke/wp-content/uploads/2026/01/Silver-Hill-Aerial-view-render-scaled.webp',
         ],
+        'Unity Parkside' => [
+            'https://unityhomes.co.ke/wp-content/uploads/2025/07/Unity-Parkside_Central-Park_exterior-view_dusk.webp',
+            'https://unityhomes.co.ke/wp-content/uploads/2025/07/Unity-Parkside_Exterior-1-scaled.webp',
+            'https://unityhomes.co.ke/wp-content/uploads/2025/07/Unity-Parkside_swimming-pool_exterior-view-scaled.webp',
+            'https://unityhomes.co.ke/wp-content/uploads/2025/07/Unity-Parkside_development-view-scaled.webp',
+            'https://unityhomes.co.ke/wp-content/uploads/2025/07/Unity-Parkside_Interior_primary-suite_v2-1-scaled.webp',
+        ],
     ];
     
     $dev = $property->property_type ?? 'Jabali Towers';

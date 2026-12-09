@@ -21,7 +21,7 @@
                class="flex-1 bg-slate-50 border-0 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-slate-200 placeholder:text-slate-400">
         <select name="type" class="bg-slate-50 border-0 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-slate-200">
             <option value="">All Developments</option>
-            @foreach(['Jabali Towers', 'Porini Point', 'NEXT Amani', '156 Elara', 'Kijani Ridge', 'Silverhill'] as $dev)
+            @foreach(['Jabali Towers', 'Porini Point', 'NEXT Amani', '156 Elara', 'Kijani Ridge', 'Silverhill', 'Unity Parkside'] as $dev)
                 <option value="{{ $dev }}" {{ request('type') == $dev ? 'selected' : '' }}>{{ $dev }}</option>
             @endforeach
         </select>

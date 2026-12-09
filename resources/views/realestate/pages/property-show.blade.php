@@ -70,8 +70,8 @@
         <div class="max-w-7xl mx-auto">
             @if($hasDbImages)
                 {{-- Property has images in database - show them --}}
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 rounded-3xl overflow-hidden" id="gallery">
-                    <div class="md:col-span-2 relative aspect-[16/10] md:aspect-auto md:h-[480px] overflow-hidden cursor-pointer group" onclick="openLightbox(0)">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 rounded-3xl overflow-hidden md:h-[480px]" id="gallery">
+                    <div class="md:col-span-2 relative aspect-[16/10] md:aspect-auto md:h-full overflow-hidden cursor-pointer group" onclick="openLightbox(0)">
                         <img src="{{ str_starts_with($property->images->first()->image, 'http') ? $property->images->first()->image : asset('storage/' . $property->images->first()->image) }}" alt="{{ $property->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                         <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors"></div>
                         @if($property->images->count() > 1)
@@ -80,9 +80,9 @@
                             </span>
                         @endif
                     </div>
-                    <div class="hidden md:grid grid-rows-2 gap-3">
+                    <div class="hidden md:grid grid-rows-2 gap-3 h-full min-h-0">
                         @foreach($property->images->slice(1, 2) as $i => $img)
-                            <div class="relative overflow-hidden cursor-pointer group" onclick="openLightbox({{ $i + 1 }})">
+                            <div class="relative overflow-hidden min-h-0 cursor-pointer group" onclick="openLightbox({{ $i + 1 }})">
                                 <img src="{{ str_starts_with($img->image, 'http') ? $img->image : asset('storage/' . $img->image) }}" alt="{{ $property->title }} photo {{ $i + 2 }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                                 <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors"></div>
                                 @if($i === 1 && $property->images->count() > 3)

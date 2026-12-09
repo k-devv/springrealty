@@ -29,6 +29,7 @@ class Property extends Model
         'completion_date',
         'payment_plan',
         'brochure_url',
+        'video_url',
         'key_features',
         'featured',
         'is_featured_development',

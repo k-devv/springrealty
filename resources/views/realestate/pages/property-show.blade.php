@@ -112,6 +112,20 @@
         </div>
     </section>
 
+    @if($property->video_url)
+        <section class="pt-2 pb-6 px-4 md:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="rounded-3xl overflow-hidden bg-black">
+                    <video controls playsinline preload="metadata" class="w-full max-h-[560px] object-contain bg-black"
+                           @if($property->images->count()) poster="{{ str_starts_with($property->images->first()->image, 'http') ? $property->images->first()->image : asset('storage/'.$property->images->first()->image) }}" @endif>
+                        <source src="{{ str_starts_with($property->video_url, 'http') ? $property->video_url : asset('storage/'.$property->video_url) }}" type="video/mp4">
+                    </video>
+                </div>
+                <p class="text-xs text-slate-400 mt-2">Walkthrough — {{ $property->title }}</p>
+            </div>
+        </section>
+    @endif
+
     {{-- Property details --}}
     <section class="py-6 px-4 md:px-8">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">

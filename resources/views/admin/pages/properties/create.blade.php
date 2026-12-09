@@ -144,6 +144,12 @@
                                    class="w-full bg-slate-50 border-0 rounded-2xl px-5 py-3 text-sm outline-none focus:ring-2 focus:ring-slate-200 placeholder:text-slate-400"
                                    placeholder="https://...">
                         </div>
+                        <div>
+                            <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5 block">Video (MP4 URL or storage path)</label>
+                            <input type="text" name="video_url" value="{{ old('video_url') }}"
+                                   class="w-full bg-slate-50 border-0 rounded-2xl px-5 py-3 text-sm outline-none focus:ring-2 focus:ring-slate-200 placeholder:text-slate-400"
+                                   placeholder="unity-parkside/videos/parkside-tour-01.mp4">
+                        </div>
                     </div>
                     <div>
                         <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5 block">Payment Plan</label>

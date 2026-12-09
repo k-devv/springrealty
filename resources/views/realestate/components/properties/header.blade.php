@@ -9,7 +9,16 @@
         'Silverhill' => 'Georgian-style townhouses by Unity Homes in Tatu City.',
         'Unity Parkside' => '2 & 3 bedroom apartments around a central park, next to the wildlife sanctuary in Tatu City.',
     ];
-    $cover = null;
+    $heroImages = [
+        'Jabali Towers' => 'https://jabalitowers.com/wp-content/uploads/2025/11/jpeg-optimizer_residenceimg.png',
+        'Porini Point' => 'https://www.tatucity.com/wp-content/uploads/2025/11/251110_FINAL_Aerial1_PORINI-POINT-scaled.jpg',
+        'NEXT Amani' => 'https://static.tildacdn.one/tild3630-3833-4363-b161-356537633231/33.png',
+        '156 Elara' => 'https://i.roamcdn.net/prop/brk/gallery-main-900w-watermark/d7ec6b3eb3b9073932595d86e0fb032e/-eyJvdyI6IkNBUlRJRVIgQ0FSVEVSIFJFQUxUT1JTIn0%3D/prod-property-core-backend-media-brk/9543386/377b65f0-79b0-428e-954e-2defb7bc0e82.jpeg',
+        'Kijani Ridge' => 'https://www.tatucity.com/wp-content/uploads/WhatsApp-Image-2024-10-30-at-22.14.11-3-1600x900.jpeg',
+        'Silverhill' => 'https://unityhomes.co.ke/wp-content/uploads/2026/01/Silver-Hill-Clubhouse-Aerial-Shot-1024x576.webp',
+        'Unity Parkside' => 'https://unityhomes.co.ke/wp-content/uploads/2025/07/Unity-Parkside_Central-Park_exterior-view_dusk.webp',
+    ];
+    $cover = $activeDev ? ($heroImages[$activeDev] ?? null) : null;
     $count = 0;
     $from = null;
     $completion = null;
@@ -19,7 +28,7 @@
         $completion = $properties->first()->completion_date;
         $withImage = $properties->first(fn ($p) => $p->images->count());
         $img = $withImage?->images->first();
-        if ($img) {
+        if (! $cover && $img) {
             $cover = str_starts_with($img->image, 'http') ? $img->image : asset('storage/'.$img->image);
         }
     }

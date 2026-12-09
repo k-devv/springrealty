@@ -65,6 +65,13 @@
 @endphp
 
 @section('content')
+    <style>
+        @media (min-width: 768px) {
+            #gallery { height: 480px; }
+            #gallery > div { height: 100%; min-height: 0; }
+            #gallery > div img { height: 100%; width: 100%; object-fit: cover; }
+        }
+    </style>
     {{-- Image gallery --}}
     <section class="pt-24 pb-6 px-4 md:px-8">
         <div class="max-w-7xl mx-auto">

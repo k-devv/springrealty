@@ -1,47 +1,43 @@
 @php
-    $brands = [
-        ['name' => 'Jabali Towers', 'route' => 'Jabali Towers'],
-        ['name' => 'Porini Point', 'route' => 'Porini Point'],
-        ['name' => 'Unity Parkside', 'route' => 'Unity Parkside'],
-        ['name' => 'NEXT Amani', 'route' => 'NEXT Amani'],
-        ['name' => '156 Elara', 'route' => '156 Elara'],
-        ['name' => 'Kijani Ridge', 'route' => 'Kijani Ridge'],
-        ['name' => 'Silverhill', 'route' => 'Silverhill'],
+    $logos = [
+        ['name' => 'Jabali Towers', 'type' => 'img', 'src' => 'https://jabalitowers.com/wp-content/uploads/2025/10/jabali_logo_white.png', 'filter' => 'brightness(0) invert(0.35)'],
+        ['name' => 'Porini Point', 'type' => 'img', 'src' => 'https://porinipoint.com/wp-content/themes/porini-point/img/logo-porini-point-g.svg', 'filter' => 'grayscale(1) opacity(0.65)'],
+        ['name' => 'Unity Parkside', 'type' => 'text', 'label' => 'UNITY PARKSIDE'],
+        ['name' => 'NEXT Amani', 'type' => 'text', 'label' => 'NEXT AMANI'],
+        ['name' => '156 Elara', 'type' => 'text', 'label' => '156 ELARA'],
+        ['name' => 'Kijani Ridge', 'type' => 'text', 'label' => 'KIJANI RIDGE'],
+        ['name' => 'Silverhill', 'type' => 'img', 'src' => 'https://unityhomes.co.ke/wp-content/uploads/2024/10/logo2018standard-transparency-v6.png', 'filter' => 'grayscale(1) opacity(0.65)'],
     ];
 @endphp
 
-<section class="py-12 bg-white border-b border-stone-100">
+<section class="py-10 bg-white border-b border-stone-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p class="text-center text-xs uppercase tracking-[0.2em] text-stone-400 mb-8 font-medium">Developments We Represent</p>
-        <div class="grid grid-cols-3 md:grid-cols-7 items-center gap-8 md:gap-6">
-            <a href="{{ route('properties.index', ['development' => 'Jabali Towers']) }}" class="flex justify-center items-center h-16 group">
-                <img src="https://jabalitowers.com/wp-content/uploads/2025/10/jabali_logo_white.png" alt="Jabali Towers" class="max-h-12 w-auto object-contain" style="filter: brightness(0) invert(0.2);">
-            </a>
-            <a href="{{ route('properties.index', ['development' => 'Porini Point']) }}" class="flex justify-center items-center h-16 group">
-                <img src="https://porinipoint.com/wp-content/themes/porini-point/img/logo-porini-point-g.svg" alt="Porini Point" class="max-h-14 w-auto object-contain">
-            </a>
-            <a href="{{ route('properties.index', ['development' => 'Unity Parkside']) }}" class="flex flex-col justify-center items-center h-16 group leading-none">
-                <span class="text-lg font-bold tracking-tight text-stone-800" style="font-family: 'Playfair Display', serif;">UNITY <span class="text-rose-600">PARKSIDE</span></span>
-                <span class="mt-1 text-[9px] uppercase tracking-[0.18em] text-stone-400">2 &amp; 3 Bed Apartments</span>
-            </a>
-            <a href="{{ route('properties.index', ['development' => 'NEXT Amani']) }}" class="flex justify-center items-center h-16 group">
-                <span class="text-xl font-bold tracking-tight text-stone-800" style="font-family: 'Playfair Display', serif;">NEXT <span class="text-emerald-700">AMANI</span></span>
-            </a>
-            <a href="{{ route('properties.index', ['development' => '156 Elara']) }}" class="flex justify-center items-center h-16 group">
-                <span class="text-xl font-bold tracking-tight text-stone-800" style="font-family: 'Playfair Display', serif;">156 <span class="text-amber-700">ELARA</span></span>
-            </a>
-            <a href="{{ route('properties.index', ['development' => 'Kijani Ridge']) }}" class="flex justify-center items-center h-16 group">
-                <span class="text-xl font-bold tracking-tight text-stone-800" style="font-family: 'Playfair Display', serif;">Kijani <span class="text-teal-600">Ridge</span></span>
-            </a>
-            <a href="{{ route('properties.index', ['development' => 'Silverhill']) }}" class="flex justify-center items-center h-16 group">
-                <img src="https://unityhomes.co.ke/wp-content/uploads/2024/10/logo2018standard-transparency-v6.png" alt="Silverhill by Unity Homes" class="max-h-12 w-auto object-contain">
-            </a>
+        <p class="text-center text-[10px] uppercase tracking-[0.24em] text-stone-400 mb-7">Developments We Represent</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 items-center gap-y-7 gap-x-4">
+            @foreach($logos as $logo)
+                <a href="{{ route('properties.index', ['development' => $logo['name']]) }}"
+                   class="flex items-center justify-center h-10 group">
+                    @if($logo['type'] === 'img')
+                        <img src="{{ $logo['src'] }}" alt="{{ $logo['name'] }}"
+                             class="max-h-8 w-auto object-contain opacity-60 group-hover:opacity-100 transition-opacity"
+                             style="filter: {{ $logo['filter'] }};">
+                    @else
+                        <span class="text-[13px] font-semibold uppercase tracking-[0.14em] text-stone-500 group-hover:text-stone-800 transition-colors whitespace-nowrap">
+                            {{ $logo['label'] }}
+                        </span>
+                    @endif
+                </a>
+            @endforeach
         </div>
 
-        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-x-3 gap-y-1 text-center">
-            <span class="text-[10px] uppercase tracking-[0.18em] text-amber-600 font-semibold">Award-winning masterplan</span>
-            <span class="hidden sm:inline text-stone-300">·</span>
-            <span class="text-xs text-stone-500">Tatu City — winner, World Architecture Festival 2026, Future Projects: Masterplanning</span>
+        <div class="mt-9 flex justify-center">
+            <div class="inline-flex items-center gap-2.5 rounded-full border border-stone-200 bg-stone-50/80 px-4 py-1.5">
+                <span class="size-1.5 rounded-full bg-amber-500"></span>
+                <span class="text-[10px] uppercase tracking-[0.16em] text-stone-500">
+                    Tatu City — World Architecture Festival 2026 winner, Masterplanning
+                </span>
+            </div>
         </div>
     </div>
 </section>

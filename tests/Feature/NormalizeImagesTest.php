@@ -20,6 +20,13 @@ class NormalizeImagesTest extends TestCase
         Storage::fake('public');
 
         $development = Development::firstOrFail();
+        // Shift IDs so the property ID and image ID are intentionally different.
+        Property::create([
+            'development_id' => $development->id,
+            'title' => 'Earlier Dummy Home',
+            'price' => 5000000,
+            'status' => 'for_sale',
+        ]);
         $property = Property::create([
             'development_id' => $development->id,
             'title' => 'Legacy Gallery Home',

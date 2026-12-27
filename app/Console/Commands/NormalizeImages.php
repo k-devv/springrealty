@@ -24,7 +24,7 @@ class NormalizeImages extends Command
         $missing = 0;
         $legacySources = [];
 
-        $normalize = function ($model, string $field, string $entity, ?string $slug, string $role, ?string $collection = null) use (
+        $normalize = function ($model, string $field, string $entity, int|string $id, ?string $slug, string $role, ?string $collection = null) use (
             $images, $dryRun, &$moved, &$skipped, &$missing, &$legacySources
         ): void {
             $oldPath = $model->{$field};
@@ -40,7 +40,7 @@ class NormalizeImages extends Command
                 return;
             }
 
-            $canonicalPrefix = 'images/'.$entity.'/'.$model->id.'-';
+            $canonicalPrefix = 'images/'.$entity.'/'.$id.'-';
             if (str_starts_with($oldPath, $canonicalPrefix)) {
                 $skipped++;
 
@@ -56,9 +56,9 @@ class NormalizeImages extends Command
 
             $newPath = null;
             if (str_starts_with($oldPath, 'images/')) {
-                $newPath = $images->move($oldPath, $entity, $model->id, $slug, $role, $collection);
+                $newPath = $images->move($oldPath, $entity, $id, $slug, $role, $collection);
             } else {
-                $newPath = $images->importFrom('public', $oldPath, $entity, $model->id, $slug, $role, $collection);
+                $newPath = $images->importFrom('public', $oldPath, $entity, $id, $slug, $role, $collection);
                 if ($newPath) {
                     $legacySources['public:'.$oldPath] = $oldPath;
                 }
@@ -77,17 +77,17 @@ class NormalizeImages extends Command
         };
 
         Development::query()->with('images')->orderBy('id')->each(function (Development $development) use ($normalize): void {
-            $normalize($development, 'card_image', 'developments', $development->slug, 'card');
-            $normalize($development, 'hero_image', 'developments', $development->slug, 'hero');
+            $normalize($development, 'card_image', 'developments', $development->id, $development->slug, 'card');
+            $normalize($development, 'hero_image', 'developments', $development->id, $development->slug, 'hero');
 
             foreach ($development->images as $image) {
-                $normalize($image, 'path', 'developments', $development->slug, 'image', 'gallery');
+                $normalize($image, 'path', 'developments', $development->id, $development->slug, 'image', 'gallery');
             }
         });
 
         Property::query()->with('images')->orderBy('id')->each(function (Property $property) use ($normalize): void {
             foreach ($property->images as $image) {
-                $normalize($image, 'path', 'properties', $property->slug, 'image', 'gallery');
+                $normalize($image, 'path', 'properties', $property->id, $property->slug, 'image', 'gallery');
             }
         });
 

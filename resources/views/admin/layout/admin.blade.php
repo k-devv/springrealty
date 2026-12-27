@@ -19,6 +19,10 @@
     </script>
 </head>
 <body class="adm-body">
+    @php
+        $propertyLogsActive = request()->routeIs('admin.properties.*') && request()->query('view') === 'log';
+        $propertiesActive = request()->routeIs('admin.properties.*') && ! $propertyLogsActive;
+    @endphp
     <div id="admin-sidebar-overlay" class="adm-sidebar-overlay hidden" aria-hidden="true"></div>
 
     <aside id="admin-sidebar" class="adm-sidebar" aria-label="Admin navigation">
@@ -35,15 +39,21 @@
             </button>
         </div>
 
-        <nav class="flex-1 overflow-y-auto px-3 py-3">
-            <p class="adm-nav-label">Workspace</p>
-            <a href="{{ route('admin.properties.index') }}" class="adm-nav-link {{ request()->routeIs('admin.properties.*') ? 'is-active' : '' }}">
+        <nav class="flex-1 overflow-y-auto px-3 py-3.5">
+            <p class="adm-nav-label">Portfolio</p>
+            <a href="{{ route('admin.properties.index') }}" class="adm-nav-link {{ $propertiesActive ? 'is-active' : '' }}">
                 <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m4.5-6H16.5m-1.5 3H16.5m-1.5 3H16.5M9 21v-3.75a1.5 1.5 0 011.5-1.5h3a1.5 1.5 0 011.5 1.5V21"/></svg>
                 Properties
             </a>
             <a href="{{ route('admin.developments.index') }}" class="adm-nav-link {{ request()->routeIs('admin.developments.*') ? 'is-active' : '' }}">
                 <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5M4.5 21V8.25L12 3l7.5 5.25V21M9 9.75h1.5m-1.5 3h1.5m3-3H15m-1.5 3H15M10.5 21v-3.75h3V21"/></svg>
                 Developments
+            </a>
+
+            <p class="adm-nav-label mt-6">Activity</p>
+            <a href="{{ route('admin.properties.index', ['view' => 'log']) }}" class="adm-nav-link {{ $propertyLogsActive ? 'is-active' : '' }}">
+                <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Property Logs
             </a>
         </nav>
 

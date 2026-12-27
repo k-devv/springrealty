@@ -7,6 +7,7 @@ use App\Models\Property;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -44,6 +45,28 @@ class PropertyCrudTest extends TestCase
         $pageTwo = $this->get(route('admin.properties.index', ['page' => 2]));
         $pageTwo->assertOk()->assertSee('Showing 13–13 of 13');
         $this->assertCount(1, $pageTwo->viewData('properties')->items());
+    }
+
+    public function test_property_logs_tab_paginates_fifteen_newest_first_with_nairobi_time(): void
+    {
+        $development = Development::firstOrFail();
+
+        for ($i = 1; $i <= 16; $i++) {
+            $property = $this->makeProperty($development, ['title' => 'Log Home '.$i]);
+            $property->forceFill([
+                'updated_at' => Carbon::parse('2026-12-27 13:00:00', 'UTC')->subMinutes(16 - $i),
+            ])->saveQuietly();
+        }
+
+        $response = $this->get(route('admin.properties.index', ['view' => 'log']));
+
+        $response->assertOk()
+            ->assertSee('Property logs')
+            ->assertSee('Times shown in Nairobi time')
+            ->assertSee('Showing 1–15 of 16')
+            ->assertSee('27 Dec 2026')
+            ->assertSee('16:00')
+            ->assertViewHas('properties', fn ($properties) => $properties->first()->title === 'Log Home 16');
     }
 
     public function test_a_property_can_be_created_with_clean_features_and_images(): void

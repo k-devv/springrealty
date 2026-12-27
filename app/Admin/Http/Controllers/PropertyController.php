@@ -17,6 +17,17 @@ class PropertyController extends Controller
 
     public function index(Request $request): View
     {
+        if ($request->query('view') === 'log') {
+            return view('admin.pages.properties.logs', [
+                'properties' => Property::query()
+                    ->with(['development', 'images'])
+                    ->orderByDesc('updated_at')
+                    ->orderByDesc('id')
+                    ->paginate(15)
+                    ->withQueryString(),
+            ]);
+        }
+
         $query = Property::query()->with(['development', 'images']);
 
         if ($request->filled('search')) {

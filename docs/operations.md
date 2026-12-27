@@ -49,7 +49,6 @@ client_max_body_size 64m;
 location ^~ /images/ {
     try_files $uri =404;
     access_log off;
-    expires 30d;
     add_header Cache-Control "public, max-age=2592000";
 }
 ```

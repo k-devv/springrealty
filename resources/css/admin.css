@@ -54,6 +54,8 @@ html.theme-light {
     --adm-shadow: 0 24px 60px rgba(53, 42, 26, 0.08);
 }
 
+@layer components {
+
 * {
     -webkit-font-smoothing: antialiased;
 }
@@ -881,4 +883,6 @@ body.adm-body {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
+}
+
 }

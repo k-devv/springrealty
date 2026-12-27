@@ -14,11 +14,21 @@ class NormalizeImagesTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_legacy_local_images_are_adopted_into_the_canonical_layout(): void
+    protected function setUp(): void
     {
+        parent::setUp();
+
         Storage::fake('images');
         Storage::fake('public');
 
+        // The Elara repair migration points at these legacy source files.
+        foreach (range(1, 12) as $page) {
+            Storage::disk('public')->put(sprintf('156-elara/page-%02d.jpg', $page), 'elara-source-image');
+        }
+    }
+
+    public function test_legacy_local_images_are_adopted_into_the_canonical_layout(): void
+    {
         $development = Development::firstOrFail();
         // Shift IDs so the property ID and image ID are intentionally different.
         Property::create([
@@ -56,9 +66,6 @@ class NormalizeImagesTest extends TestCase
 
     public function test_cleanup_removes_legacy_sources_only_after_a_successful_import(): void
     {
-        Storage::fake('images');
-        Storage::fake('public');
-
         $development = Development::firstOrFail();
         $property = Property::create([
             'development_id' => $development->id,
@@ -79,8 +86,7 @@ class NormalizeImagesTest extends TestCase
 
     public function test_audit_reports_success_when_all_local_references_exist(): void
     {
-        Storage::fake('images');
-
+        $this->artisan('images:normalize')->assertExitCode(0);
         $development = Development::firstOrFail();
         $property = Property::create([
             'development_id' => $development->id,

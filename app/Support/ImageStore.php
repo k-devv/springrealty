@@ -131,6 +131,37 @@ class ImageStore
         return 'images/'.$target;
     }
 
+    /**
+     * Store raw image bytes fetched by a trusted maintenance command (for
+     * example images:localize). Extension is constrained to the allow-list.
+     */
+    public function storeContents(
+        string $contents,
+        string $extension,
+        string $entity,
+        int|string $id,
+        ?string $slug,
+        string $role,
+        ?string $collection = null,
+    ): string {
+        $this->assertEntityAndRole($entity, $role);
+        $extension = strtolower($extension);
+
+        if ($contents === '' || ! in_array($extension, config('images.extensions', []), true)) {
+            throw new InvalidArgumentException('Unsupported or empty image content.');
+        }
+
+        $folder = $this->folder($entity, $id, $slug, $collection);
+        $filename = $this->filename($role, $extension);
+        $stored = Storage::disk($this->disk())->put($folder.'/'.$filename, $contents);
+
+        if (! $stored) {
+            throw new RuntimeException('Image could not be stored: '.$folder.'/'.$filename);
+        }
+
+        return 'images/'.$folder.'/'.$filename;
+    }
+
     public function delete(?string $path): bool
     {
         $relative = $this->relativePath($path);

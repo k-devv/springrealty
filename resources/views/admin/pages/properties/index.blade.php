@@ -24,7 +24,7 @@
             </div>
             <div class="lg:w-48">
                 <label for="filter-development" class="adm-label">Development</label>
-                <select id="filter-development" name="development" onchange="this.form.submit()" class="adm-select">
+                <select id="filter-development" name="development" class="adm-select">
                     <option value="">All developments</option>
                     @foreach($developments as $development)
                         <option value="{{ $development->id }}" {{ (string) request('development') === (string) $development->id ? 'selected' : '' }}>{{ $development->name }}</option>
@@ -33,7 +33,7 @@
             </div>
             <div class="lg:w-40">
                 <label for="filter-unit" class="adm-label">Unit type</label>
-                <select id="filter-unit" name="unit_type" onchange="this.form.submit()" class="adm-select">
+                <select id="filter-unit" name="unit_type" class="adm-select">
                     <option value="">All unit types</option>
                     @foreach($unitTypes as $value => $label)
                         <option value="{{ $value }}" {{ request('unit_type') === $value ? 'selected' : '' }}>{{ $label }}</option>
@@ -42,7 +42,7 @@
             </div>
             <div class="lg:w-36">
                 <label for="filter-status" class="adm-label">Status</label>
-                <select id="filter-status" name="status" onchange="this.form.submit()" class="adm-select">
+                <select id="filter-status" name="status" class="adm-select">
                     <option value="">Any status</option>
                     @foreach($statuses as $value => $label)
                         <option value="{{ $value }}" {{ request('status') === $value ? 'selected' : '' }}>{{ $label }}</option>

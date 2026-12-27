@@ -76,7 +76,6 @@ class PropertyCrudTest extends TestCase
         $response->assertOk()
             ->assertSee('data-auto-filter', false)
             ->assertSee('data-auto-search', false)
-            ->assertSee('onchange="this.form.submit()"', false)
             ->assertDontSee('Apply filters');
     }
 

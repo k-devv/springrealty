@@ -19,7 +19,7 @@
         <div class="max-w-7xl mx-auto">
             <div class="relative rounded-3xl overflow-hidden h-[300px] md:h-[380px] bg-slate-900">
                 @if($cover)
-                    <img src="{{ $cover }}" alt="{{ $activeDev }}" class="absolute inset-0 w-full h-full object-cover">
+                    <img src="{{ $cover }}" alt="{{ $activeDev->name }}" class="absolute inset-0 w-full h-full object-cover">
                 @endif
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10"></div>
                 <div class="absolute bottom-0 left-0 right-0 p-6 md:p-10">

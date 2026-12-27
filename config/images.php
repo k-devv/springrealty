@@ -17,7 +17,7 @@ return [
 
     'entities' => [
         'developments' => ['roles' => ['card', 'hero', 'image', 'gallery']],
-        'properties' => ['roles' => ['image', 'gallery']],
+        'properties' => ['roles' => ['cover', 'image', 'gallery']],
     ],
 
     'max_kb' => 5120,

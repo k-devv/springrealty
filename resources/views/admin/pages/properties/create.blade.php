@@ -11,5 +11,7 @@
         <p class="adm-page-subtitle">Start with the essentials. Once created, the full editor opens so you can add photography and polish the listing.</p>
     </div>
 
-    @include('admin.pages.properties._form', ['property' => $property])
+    <div class="adm-form-page">
+        @include('admin.pages.properties._form', ['property' => $property])
+    </div>
 @endsection

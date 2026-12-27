@@ -11,5 +11,7 @@
         <p class="adm-page-subtitle">Create the identity first. The editor opens after saving so you can upload the signature and gallery images.</p>
     </div>
 
-    @include('admin.pages.developments._form', ['development' => $development])
+    <div class="adm-form-page">
+        @include('admin.pages.developments._form', ['development' => $development])
+    </div>
 @endsection

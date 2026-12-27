@@ -24,5 +24,7 @@
         </div>
     </div>
 
-    @include('admin.pages.properties._form', ['property' => $property])
+    <div class="adm-form-page">
+        @include('admin.pages.properties._form', ['property' => $property])
+    </div>
 @endsection

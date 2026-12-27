@@ -190,8 +190,8 @@ body.adm-body {
 
 .adm-content {
     width: 100%;
-    max-width: 90rem;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
     padding: 1.35rem 1.25rem 3rem;
 }
 
@@ -929,6 +929,11 @@ body.adm-body {
 
 .adm-form-section {
     scroll-margin-top: 6rem;
+}
+
+.adm-form-page {
+    width: 100%;
+    max-width: 1320px;
 }
 
 .adm-form-grid {

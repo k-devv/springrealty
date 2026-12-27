@@ -35,5 +35,7 @@
         </div>
     @endif
 
-    @include('admin.pages.developments._form', ['development' => $development])
+    <div class="adm-form-page">
+        @include('admin.pages.developments._form', ['development' => $development])
+    </div>
 @endsection

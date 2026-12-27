@@ -1,13 +1,17 @@
-# Next Steps
+# Spring Realty — maintenance notes
 
-## SEO Setup
-- [ ] Google Search Console — submit `https://springreallty.com/sitemap.xml`
-- [ ] Run `php artisan seo:generate-sitemap` periodically (or cron) to keep sitemap fresh
-- [ ] Share on social — OG tags are now set, so links will show proper previews
+The backend rebuild is documented in:
 
-## URL Structure (SEO)
-- [ ] Add `slug` column to properties table (e.g. `156-elara-4-bedroom-premium-triplex`)
-- [ ] Auto-generate slugs from property title on create/edit
-- [ ] Change routes from `/properties/{id}` to `/properties/{slug}`
-- [ ] Update all internal links (property cards, related properties, sitemap, navigation)
-- [ ] Keep old ID routes as redirects (301) so existing shared links don't break
+- [`docs/backend-architecture.md`](docs/backend-architecture.md)
+- [`docs/image-storage.md`](docs/image-storage.md)
+- [`docs/operations.md`](docs/operations.md)
+- [`docs/admin-guide.md`](docs/admin-guide.md)
+
+The sitemap is dynamic at `/sitemap.xml`; no static generator command is needed.
+
+## Client follow-up
+
+- [ ] Confirm every development's card/hero image reads naturally.
+- [ ] Review the 156 Elara brochure-page images after migration.
+- [ ] Keep a copy of the production backup off the server before future changes.
+- [ ] Submit the sitemap in Google Search Console if it is not already verified.

@@ -217,6 +217,110 @@ class DevelopmentCrudTest extends TestCase
         }
     }
 
+    public function test_development_can_be_created_with_only_its_name(): void
+    {
+        $response = $this->post(route('admin.developments.store'), [
+            'name' => 'Minimal Heights',
+        ]);
+
+        $development = Development::where('slug', 'minimal-heights')->firstOrFail();
+        $response->assertRedirect(route('admin.developments.edit', $development));
+
+        $this->assertSame('Minimal Heights', $development->name);
+        $this->assertSame('minimal-heights', $development->slug);
+        $this->assertSame(8, $development->position);
+        $this->assertFalse($development->is_active);
+        $this->assertNull($development->developer);
+        $this->assertNull($development->tagline);
+        $this->assertNull($development->hero_description);
+        $this->assertNull($development->nav_description);
+        $this->assertNull($development->card_image);
+        $this->assertNull($development->hero_image);
+        $this->assertSame(0, $development->images()->count());
+    }
+
+    public function test_development_update_can_clear_optional_fields_and_remove_all_images(): void
+    {
+        $this->post(route('admin.developments.store'), [
+            'name' => 'Clearable Heights',
+            'developer' => 'Clear Developer',
+            'tagline' => 'Clear tagline',
+            'hero_description' => 'Clear hero description',
+            'nav_description' => 'Clear menu',
+            'position' => 20,
+            'is_active' => '1',
+            'card_file' => UploadedFile::fake()->image('card.jpg'),
+            'hero_file' => UploadedFile::fake()->image('hero.jpg'),
+            'gallery_files' => [UploadedFile::fake()->image('gallery.jpg')],
+        ])->assertSessionHasNoErrors();
+
+        $development = Development::where('slug', 'clearable-heights')->firstOrFail()->load('images');
+        $oldCard = $development->card_image;
+        $oldHero = $development->hero_image;
+        $gallery = $development->images->firstOrFail();
+
+        $response = $this->put(route('admin.developments.update', $development), [
+            'name' => 'Clearable Heights Renamed',
+            'developer' => '',
+            'tagline' => '',
+            'hero_description' => '',
+            'nav_description' => '',
+            'position' => '',
+            'is_active' => '1',
+            'remove_card' => '1',
+            'remove_hero' => '1',
+            'remove_images' => [$gallery->id],
+        ]);
+
+        $response->assertSessionHasNoErrors()
+            ->assertRedirect(route('admin.developments.edit', $development));
+
+        $development->refresh()->load('images');
+
+        $this->assertSame('Clearable Heights Renamed', $development->name);
+        $this->assertSame('clearable-heights', $development->slug);
+        $this->assertSame(20, $development->position);
+        $this->assertTrue($development->is_active);
+        $this->assertNull($development->developer);
+        $this->assertNull($development->tagline);
+        $this->assertNull($development->hero_description);
+        $this->assertNull($development->nav_description);
+        $this->assertNull($development->card_image);
+        $this->assertNull($development->hero_image);
+        $this->assertSame(0, $development->images()->count());
+
+        foreach ([$oldCard, $oldHero, $gallery->path] as $path) {
+            Storage::disk('images')->assertMissing(Str::after($path, 'images/'));
+        }
+    }
+
+    public function test_development_required_and_typed_fields_are_rejected_when_invalid(): void
+    {
+        $this->from(route('admin.developments.create'))
+            ->post(route('admin.developments.store'), [
+                'name' => '',
+                'position' => 0,
+                'is_active' => 'maybe',
+            ])
+            ->assertRedirect(route('admin.developments.create'))
+            ->assertSessionHasErrors(['name', 'position', 'is_active']);
+
+        $this->assertSame(7, Development::count());
+    }
+
+    public function test_development_image_fields_are_optional_but_reject_non_images(): void
+    {
+        $response = $this->from(route('admin.developments.create'))
+            ->post(route('admin.developments.store'), [
+                'name' => 'Bad Image Heights',
+                'card_file' => UploadedFile::fake()->create('notes.pdf', 100, 'application/pdf'),
+            ]);
+
+        $response->assertRedirect(route('admin.developments.create'))
+            ->assertSessionHasErrors('card_file');
+        $this->assertDatabaseMissing('developments', ['name' => 'Bad Image Heights']);
+    }
+
     private function makeProperty(Development $development, string $title): Property
     {
         return Property::create([

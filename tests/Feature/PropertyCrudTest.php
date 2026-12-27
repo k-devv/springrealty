@@ -204,6 +204,161 @@ class PropertyCrudTest extends TestCase
         $this->assertDatabaseCount('properties', 0);
     }
 
+    public function test_property_can_be_created_with_only_its_required_fields(): void
+    {
+        $development = Development::firstOrFail();
+
+        $response = $this->post(route('admin.properties.store'), [
+            'development_id' => $development->id,
+            'title' => 'Bare Minimum Home',
+            'price' => 4500000,
+            'status' => 'for_rent',
+        ]);
+
+        $property = Property::firstOrFail();
+        $response->assertRedirect(route('admin.properties.edit', $property));
+
+        $this->assertSame($development->id, $property->development_id);
+        $this->assertSame('Bare Minimum Home', $property->title);
+        $this->assertSame('for_rent', $property->status);
+        $this->assertSame('4500000.00', $property->price);
+
+        foreach ([
+            'description', 'address', 'city', 'unit_type', 'bedrooms', 'bathrooms',
+            'square_feet', 'size_sqm', 'completion_date', 'payment_plan',
+            'brochure_url', 'video_url', 'year_built',
+        ] as $field) {
+            $this->assertNull($property->{$field}, $field.' should be nullable');
+        }
+
+        $this->assertNull($property->getRawOriginal('key_features'));
+        $this->assertSame([], $property->key_features);
+        $this->assertFalse($property->featured);
+        $this->assertFalse($property->is_featured_development);
+        $this->assertSame(0, $property->images()->count());
+    }
+
+    public function test_property_update_can_clear_every_optional_field_and_uncheck_flags(): void
+    {
+        $development = Development::firstOrFail();
+
+        $this->post(route('admin.properties.store'), $this->payload($development))
+            ->assertSessionHasNoErrors();
+
+        $property = Property::firstOrFail();
+        $originalSlug = $property->slug;
+
+        $response = $this->put(route('admin.properties.update', $property), [
+            'development_id' => $development->id,
+            'title' => 'Cleared Optional Home',
+            'price' => 6200000,
+            'status' => 'for_sale',
+            'description' => '',
+            'address' => '',
+            'city' => '',
+            'unit_type' => '',
+            'bedrooms' => '',
+            'bathrooms' => '',
+            'square_feet' => '',
+            'size_sqm' => '',
+            'completion_date' => '',
+            'payment_plan' => '',
+            'brochure_url' => '',
+            'video_url' => '',
+            'key_features' => '',
+            'year_built' => '',
+            'featured' => '0',
+            'is_featured_development' => '0',
+        ]);
+
+        $response->assertSessionHasNoErrors()
+            ->assertRedirect(route('admin.properties.edit', $property));
+
+        $property->refresh();
+
+        $this->assertSame('Cleared Optional Home', $property->title);
+        $this->assertSame($originalSlug, $property->slug);
+        $this->assertSame('6200000.00', $property->price);
+
+        foreach ([
+            'description', 'address', 'city', 'unit_type', 'bedrooms', 'bathrooms',
+            'square_feet', 'size_sqm', 'completion_date', 'payment_plan',
+            'brochure_url', 'video_url', 'year_built',
+        ] as $field) {
+            $this->assertNull($property->{$field}, $field.' should clear to null');
+        }
+
+        $this->assertNull($property->getRawOriginal('key_features'));
+        $this->assertSame([], $property->key_features);
+        $this->assertFalse($property->featured);
+        $this->assertFalse($property->is_featured_development);
+    }
+
+    public function test_property_required_fields_and_invalid_values_are_rejected(): void
+    {
+        $development = Development::firstOrFail();
+        $base = $this->payload($development);
+
+        foreach (['development_id', 'title', 'price', 'status'] as $field) {
+            $payload = $base;
+            unset($payload[$field]);
+
+            $this->from(route('admin.properties.create'))
+                ->post(route('admin.properties.store'), $payload)
+                ->assertRedirect(route('admin.properties.create'))
+                ->assertSessionHasErrors($field);
+        }
+
+        foreach ([
+            ['development_id' => 999999],
+            ['price' => -1],
+            ['status' => 'pending'],
+            ['year_built' => (int) date('Y') + 5],
+            ['bathrooms' => 'not-a-number'],
+        ] as $override) {
+            $this->from(route('admin.properties.create'))
+                ->post(route('admin.properties.store'), array_merge($base, $override))
+                ->assertRedirect(route('admin.properties.create'))
+                ->assertSessionHasErrors(array_key_first($override));
+        }
+
+        $this->assertDatabaseCount('properties', 0);
+    }
+
+    public function test_property_image_field_is_optional_but_rejects_non_images(): void
+    {
+        $development = Development::firstOrFail();
+
+        $this->from(route('admin.properties.create'))
+            ->post(route('admin.properties.store'), $this->payload($development, [
+                'images' => [UploadedFile::fake()->create('notes.pdf', 100, 'application/pdf')],
+            ]))
+            ->assertRedirect(route('admin.properties.create'))
+            ->assertSessionHasErrors('images.0');
+
+        $this->assertDatabaseCount('properties', 0);
+    }
+
+    public function test_updating_without_choosing_new_images_keeps_current_gallery(): void
+    {
+        $development = Development::firstOrFail();
+
+        $this->post(route('admin.properties.store'), $this->payload($development, [
+            'images' => [UploadedFile::fake()->image('keep.jpg', 1200, 800)],
+        ]))->assertSessionHasNoErrors();
+
+        $property = Property::firstOrFail();
+        $image = $property->images()->firstOrFail();
+
+        $this->put(route('admin.properties.update', $property), $this->payload($development, [
+            'title' => 'Gallery Preserved Home',
+        ]))->assertSessionHasNoErrors();
+
+        $this->assertSame(1, $property->images()->count());
+        $this->assertSame($image->id, $property->images()->first()->id);
+        Storage::disk('images')->assertExists(Str::after($image->path, 'images/'));
+    }
+
     /**
      * @param  array<string, mixed>  $overrides
      * @return array<string, mixed>

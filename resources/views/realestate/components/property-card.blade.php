@@ -3,7 +3,7 @@
 @endphp
 
 @if(isset($large) && $large)
-    <a href="{{ route('properties.show', $property->id) }}" class="group block bg-white rounded-3xl overflow-hidden border border-slate-100 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500 h-full">
+    <a href="{{ route('properties.show', $property->slug) }}" class="group block bg-white rounded-3xl overflow-hidden border border-slate-100 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500 h-full">
         <div class="relative h-64 md:h-full min-h-[280px] overflow-hidden">
             @php $img = $property->images->first(); @endphp
             @if($img)
@@ -47,7 +47,7 @@
         </div>
     </a>
 @else
-    <a href="{{ route('properties.show', $property->id) }}" class="group block bg-white rounded-3xl overflow-hidden border border-slate-100 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500">
+    <a href="{{ route('properties.show', $property->slug) }}" class="group block bg-white rounded-3xl overflow-hidden border border-slate-100 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500">
         <div class="relative h-52 overflow-hidden">
             @php $img = $property->images->first(); @endphp
             @if($img)

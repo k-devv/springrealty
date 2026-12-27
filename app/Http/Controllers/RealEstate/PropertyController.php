@@ -41,9 +41,17 @@ class PropertyController extends Controller
 
     public function show($identifier)
     {
+        // Keep every previously shared numeric URL working, but send it to the
+        // single canonical slug URL instead of serving duplicate content.
+        if (ctype_digit((string) $identifier)) {
+            $property = Property::query()->find($identifier);
+            abort_if(! $property, 404);
+
+            return redirect()->route('properties.show', $property->slug, 301);
+        }
+
         $property = Property::with(['images', 'development.images'])
-            ->where('id', $identifier)
-            ->orWhere('slug', $identifier)
+            ->where('slug', $identifier)
             ->firstOrFail();
 
         $relatedProperties = Property::with(['images', 'development.images'])

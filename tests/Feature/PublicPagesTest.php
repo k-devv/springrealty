@@ -71,15 +71,21 @@ class PublicPagesTest extends TestCase
         ]);
         $this->property($development, 'Jabali Related Home');
 
-        foreach (['/properties/'.$property->id, '/properties/'.$property->slug] as $url) {
-            $this->get($url)
-                ->assertOk()
-                ->assertSee($property->title)
-                ->assertSee('Rendeavour')
-                ->assertSee('Open layout')
-                ->assertSee('Private balcony')
-                ->assertSee('More from Jabali Towers');
-        }
+        $this->get('/properties/'.$property->id)
+            ->assertStatus(301)
+            ->assertRedirect('/properties/'.$property->slug);
+
+        $this->get('/properties/'.$property->slug)
+            ->assertOk()
+            ->assertSee($property->title)
+            ->assertSee('Rendeavour')
+            ->assertSee('Open layout')
+            ->assertSee('Private balcony')
+            ->assertSee('More from Jabali Towers');
+
+        $this->get('/properties')
+            ->assertOk()
+            ->assertSee('href="'.route('properties.show', $property->slug).'"', false);
     }
 
     public function test_sitemap_and_static_pages_work(): void

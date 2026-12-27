@@ -33,7 +33,7 @@
                                 <td>
                                     <div class="flex min-w-[16rem] items-center gap-3">
                                         @if($thumb)
-                                            <img src="{{ $thumb }}" alt="" class="adm-thumb" loading="lazy">
+                                            <img src="{{ $thumb }}" alt="" class="adm-thumb">
                                         @else
                                             <span class="adm-placeholder">
                                                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5M4.5 21V8.25L12 3l7.5 5.25V21"/></svg>

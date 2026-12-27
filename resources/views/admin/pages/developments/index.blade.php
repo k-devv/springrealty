@@ -22,7 +22,7 @@
                 <article class="adm-card overflow-hidden">
                     <div class="adm-media-preview !aspect-[16/9]">
                         @if($development->cardImageUrl())
-                            <img src="{{ $development->cardImageUrl() }}" alt="{{ $development->name }}" loading="lazy">
+                            <img src="{{ $development->cardImageUrl() }}" alt="{{ $development->name }}">
                         @else
                             <div class="adm-empty !py-0">
                                 <span class="adm-placeholder !h-12 !w-12 !rounded-2xl">

@@ -198,7 +198,7 @@
                         @foreach($property->images as $image)
                             <div class="adm-media-card">
                                 <div class="adm-media-preview">
-                                    <img src="{{ $image->url() }}" alt="{{ $image->alt_text ?: $property->title }}" loading="lazy">
+                                    <img src="{{ $image->url() }}" alt="{{ $image->alt_text ?: $property->title }}">
                                     @if($loop->first)
                                         <span class="adm-badge adm-badge-accent absolute left-2.5 top-2.5">Cover</span>
                                     @endif

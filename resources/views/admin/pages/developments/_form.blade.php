@@ -91,7 +91,7 @@
                         <div class="adm-media-card">
                             <div class="adm-media-preview">
                                 @if($media['url'])
-                                    <img src="{{ $media['url'] }}" alt="{{ $development->name }} {{ $media['label'] }}" loading="lazy">
+                                    <img src="{{ $media['url'] }}" alt="{{ $development->name }} {{ $media['label'] }}">
                                 @else
                                     <div class="flex h-full items-center justify-center text-xs" style="color: var(--adm-faint)">No image yet</div>
                                 @endif
@@ -129,7 +129,7 @@
                         @foreach($development->images as $image)
                             <div class="adm-media-card">
                                 <div class="adm-media-preview">
-                                    <img src="{{ $image->url() }}" alt="{{ $development->name }} gallery image {{ $loop->iteration }}" loading="lazy">
+                                    <img src="{{ $image->url() }}" alt="{{ $development->name }} gallery image {{ $loop->iteration }}">
                                     @if($loop->first)
                                         <span class="adm-badge adm-badge-accent absolute left-2.5 top-2.5">First</span>
                                     @endif

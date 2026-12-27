@@ -29,10 +29,17 @@ with the time shown in Nairobi time.
 
 ### Manage developments
 
-Open **Developments** to edit the seven development cards. Card and hero images
-can be replaced or removed. The fallback gallery supplies images for listings
-without their own photos. A development cannot be deleted while properties are
-assigned to it; move or delete those listings first.
+Open **Developments**. The workspace has a searchable list of all developments
+on the left; tap one to see every property inside it on the right.
+
+- **Open** on a property card goes straight to that property's full editor.
+- **New Property** inside a selected development opens the create form with
+  that development already chosen.
+- **Edit development** manages its card/hero images and fallback gallery.
+- **Delete** on a property card removes that listing and its local images.
+
+A development cannot be deleted while properties are assigned to it; move or
+delete those listings first.
 
 ### Theme
 

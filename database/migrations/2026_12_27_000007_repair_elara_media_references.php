@@ -13,14 +13,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        $now = now();
         $development = DB::table('developments')->where('slug', '156-elara')->first();
 
         if ($development) {
             DB::table('developments')->where('id', $development->id)->update([
                 'card_image' => '156-elara/page-01.jpg',
                 'hero_image' => '156-elara/page-01.jpg',
-                'updated_at' => $now,
             ]);
 
             $gallery = DB::table('development_images')
@@ -34,7 +32,6 @@ return new class extends Migration
                 $page = ($index % 12) + 1;
                 DB::table('development_images')->where('id', $id)->update([
                     'path' => sprintf('156-elara/page-%02d.jpg', $page),
-                    'updated_at' => $now,
                 ]);
             }
         }
@@ -53,7 +50,6 @@ return new class extends Migration
                 $page = ($index % 12) + 1;
                 DB::table('property_images')->where('id', $id)->update([
                     'path' => sprintf('156-elara/page-%02d.jpg', $page),
-                    'updated_at' => $now,
                 ]);
             }
         }

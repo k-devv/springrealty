@@ -202,7 +202,6 @@ return new class extends Migration
                 'key_features' => $features === []
                     ? null
                     : json_encode($features, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
-                'updated_at' => $now,
             ]);
         }
 
@@ -224,7 +223,6 @@ return new class extends Migration
             DB::table('property_images')->where('id', $image->id)->update([
                 'path' => $path,
                 'position' => $position,
-                'updated_at' => $now,
             ]);
         }
     }

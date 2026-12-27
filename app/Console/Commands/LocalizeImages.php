@@ -65,7 +65,10 @@ class LocalizeImages extends Command
                     $collection,
                 );
 
+                // Adopting an asset is a storage migration, not a content edit.
+                $model->timestamps = false;
                 $model->update([$field => $newPath]);
+                $model->timestamps = true;
                 $localized++;
                 $this->line("{$entity} #{$id}.{$field} → {$newPath}");
             } catch (Throwable $e) {

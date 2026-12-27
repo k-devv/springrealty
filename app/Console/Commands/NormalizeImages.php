@@ -71,7 +71,10 @@ class NormalizeImages extends Command
                 return;
             }
 
+            // Maintenance path rewrites are not content edits; keep history intact.
+            $model->timestamps = false;
             $model->update([$field => $newPath]);
+            $model->timestamps = true;
             $moved++;
             $this->line("{$entity} #{$model->id}.{$field} → {$newPath}");
         };

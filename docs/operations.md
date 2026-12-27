@@ -30,6 +30,7 @@ test passes.
    php artisan images:normalize
    php artisan images:localize
    php artisan images:audit
+   php artisan content:curate-covers
    php artisan optimize:clear
    php artisan optimize
    ```

@@ -12,6 +12,7 @@ The sitemap is dynamic at `/sitemap.xml`; no static generator command is needed.
 ## Client follow-up
 
 - [ ] Confirm every development's card/hero image reads naturally.
-- [ ] Review the 156 Elara brochure-page images after migration.
+- [ ] Obtain individual 156 Elara property photography; the six listings
+  currently share the single clean official exterior cover.
 - [ ] Keep a copy of the production backup off the server before future changes.
 - [ ] Submit the sitemap in Google Search Console if it is not already verified.

@@ -61,6 +61,7 @@ Lifecycle:
 php artisan images:normalize          # adopt legacy local files into the canonical layout
 php artisan images:localize           # download reachable legacy external URLs locally
 php artisan images:audit              # report missing local files and unreferenced disk files
+php artisan content:curate-covers    # apply confirmed editorial cover ordering (idempotent)
 ```
 
 `images:normalize` copies from `storage/app/public` and leaves legacy source
@@ -74,7 +75,15 @@ For this rebuild:
 - 20 unreachable Elara references were repaired from the existing local
   `156-elara/page-*.jpg` source photos and adopted.
 - 34 remaining external references were downloaded into local storage.
-- Final audit: **76 local references, 0 external URLs, 0 missing, 0 orphans**.
+- `content:curate-covers` moved each Unity Parkside listing's exterior/amenity
+  photo to position 1 and added a clean Elara exterior cover (derived from the
+  official brochure cover) to the Elara development and all six Elara listings.
+- Final audit after curation: **83 local references, 0 external URLs, 0 missing,
+  0 orphans**.
+
+The Elara covers intentionally reuse the single clean exterior photo available
+in the supplied assets; floor plans remain as secondary images. Individual
+property photography from the developer would allow six distinct covers.
 
 ## Backup and restore
 

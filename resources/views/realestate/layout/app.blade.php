@@ -28,7 +28,13 @@
                     colors: {
                         slate: {
                             950: '#0a0f1a',
-                        }
+                        },
+                        ink: '#17211B',
+                        forest: '#244238',
+                        moss: '#788879',
+                        brass: '#B59563',
+                        bone: '#F5F3EF',
+                        sand: '#EAE4D9'
                     },
                     borderRadius: {
                         '4xl': '2rem',
@@ -46,7 +52,7 @@
     @yield('head')
     @include('realestate.components.json-ld')
 </head>
-<body class="bg-[#f5f3ef] text-slate-900 font-sans antialiased">
+<body class="bg-bone text-ink font-sans antialiased">
     @include('realestate.components.navbar')
     @include('realestate.components.auth-modal')
 

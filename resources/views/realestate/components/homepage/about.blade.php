@@ -1,41 +1,64 @@
-<section class="py-16 px-4 md:px-8">
-    <div class="max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div class="relative rounded-4xl overflow-hidden aspect-[4/5]">
-                <img src="https://jabalitowers.com/wp-content/uploads/2026/03/elevations-scaled.jpg" alt="Jabali Towers at Tatu City" loading="lazy" class="w-full h-full object-cover">
-                <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/60 to-transparent">
-                    <p class="text-white/70 text-sm font-bold uppercase tracking-widest">Spring Realty</p>
-                    <p class="text-white text-2xl font-bold">Your Gateway to<br>Tatu City</p>
+@php
+    $aboutDevelopment = $developments->firstWhere('slug', 'kijani-ridge') ?? $developments->first();
+@endphp
+
+<section class="border-y border-ink/10 bg-white px-4 py-20 md:px-8 md:py-24">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-6">
+            <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-sand">
+                @if($aboutDevelopment)
+                    <img src="{{ $aboutDevelopment->heroImageUrl() }}" alt="{{ $aboutDevelopment->name }}, Tatu City" loading="lazy" class="h-full w-full object-cover">
+                @endif
+            </div>
+            <div class="mt-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                <span>{{ $aboutDevelopment?->name }}</span>
+                <span>Tatu City · Kiambu County</span>
+            </div>
+        </div>
+
+        <div class="lg:col-span-6">
+            <div class="mb-4 flex items-center gap-3">
+                <span class="h-px w-8 bg-brass"></span>
+                <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">The bigger picture</p>
+            </div>
+            <h2 class="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.025em] text-ink md:text-5xl">
+                A new city,<br>with room to live.
+            </h2>
+            <p class="mt-6 text-base leading-relaxed text-slate-600">
+                Tatu City brings homes, schools, workplaces and open space together in a 5,000-acre master-planned district in Kiambu County, around half an hour from Nairobi's centre.
+            </p>
+            <p class="mt-4 text-base leading-relaxed text-slate-600">
+                Spring Realty works across its residential developments, helping buyers compare seven distinct addresses without the noise.
+            </p>
+
+            <div class="mt-8 divide-y divide-ink/10 border-y border-ink/10">
+                <div class="grid grid-cols-[2rem_1fr] gap-4 py-4">
+                    <span class="pt-0.5 text-[11px] font-semibold tabular-nums text-brass">01</span>
+                    <div>
+                        <h3 class="font-semibold text-ink">One clear comparison</h3>
+                        <p class="mt-1 text-sm leading-relaxed text-slate-500">Apartments, townhouses and serviced plots, reviewed side by side.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-[2rem_1fr] gap-4 py-4">
+                    <span class="pt-0.5 text-[11px] font-semibold tabular-nums text-brass">02</span>
+                    <div>
+                        <h3 class="font-semibold text-ink">Current information</h3>
+                        <p class="mt-1 text-sm leading-relaxed text-slate-500">Availability, pricing and payment plans kept up to date by the people managing the listings.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-[2rem_1fr] gap-4 py-4">
+                    <span class="pt-0.5 text-[11px] font-semibold tabular-nums text-brass">03</span>
+                    <div>
+                        <h3 class="font-semibold text-ink">A single point of contact</h3>
+                        <p class="mt-1 text-sm leading-relaxed text-slate-500">From first question to viewing, you deal with one adviser.</p>
+                    </div>
                 </div>
             </div>
-            <div>
-                <p class="text-sm font-semibold text-slate-400 uppercase tracking-widest mb-3">Your Gateway to Tatu City</p>
-                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight mb-6">Kenya's Most Ambitious New City</h2>
-                <p class="text-slate-500 leading-relaxed mb-4">
-                    Tatu City is a 5,000-acre Special Economic Zone just 30 minutes from Nairobi CBD. Home to 6,000+ residents, 110+ businesses, Wellington College, Nova Pioneer, and Crawford International. It's where Kenya's future is being built.
-                </p>
-                <p class="text-slate-500 leading-relaxed mb-8">
-                    Spring Realty gives you exclusive access to Jabali Towers, Porini Point, NEXT Amani, 156 Elara, Kijani Ridge, and Silverhill — each development offering something unique, from wildlife sanctuary views to Georgian-style townhouses.
-                </p>
-                <div class="grid grid-cols-3 gap-4 mb-8">
-                    <div class="bg-white rounded-2xl border border-slate-100 p-4 text-center">
-                        <p class="text-2xl font-bold">14</p>
-                        <p class="text-xs text-slate-400 font-medium">Premium units across 6 developments</p>
-                    </div>
-                    <div class="bg-white rounded-2xl border border-slate-100 p-4 text-center">
-                        <p class="text-2xl font-bold">KES 6M</p>
-                        <p class="text-xs text-slate-400 font-medium">Starting price</p>
-                    </div>
-                    <div class="bg-white rounded-2xl border border-slate-100 p-4 text-center">
-                        <p class="text-2xl font-bold">SEZ</p>
-                        <p class="text-xs text-slate-400 font-medium">Tax-free zone</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-4">
-                    <a href="{{ route('properties.index') }}" class="bg-slate-900 text-white px-8 py-3.5 rounded-full font-semibold hover:bg-slate-800 transition-colors">Explore Developments</a>
-                    <a href="https://wa.me/254757896465?text=Hi%20Spring%20Realty%2C%20I%27m%20interested%20in%20Tatu%20City%20properties" class="border border-slate-200 text-slate-700 px-8 py-3.5 rounded-full font-semibold hover:border-slate-900 hover:text-slate-900 transition-colors">Chat on WhatsApp</a>
-                </div>
-            </div>
+
+            <a href="{{ route('about') }}" class="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-forest">
+                More about Spring Realty
+                <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+            </a>
         </div>
     </div>
 </section>

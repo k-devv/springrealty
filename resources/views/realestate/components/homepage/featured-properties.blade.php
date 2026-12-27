@@ -1,39 +1,71 @@
-<section class="py-16 px-4 md:px-8">
-    <div class="max-w-7xl mx-auto">
-        <div class="flex items-end justify-between mb-10">
-            <div>
-                <p class="text-sm font-semibold text-slate-400 uppercase tracking-widest mb-2">Featured Listings</p>
-                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight">Premium Properties</h2>
+<section class="px-4 py-20 md:px-8 md:py-24">
+    <div class="mx-auto max-w-7xl">
+        <div class="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div class="max-w-2xl">
+                <div class="mb-4 flex items-center gap-3">
+                    <span class="h-px w-8 bg-brass"></span>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">Featured residences</p>
+                </div>
+                <h2 class="font-display text-4xl font-semibold leading-tight tracking-[-0.025em] text-ink md:text-5xl">A closer look at the portfolio.</h2>
             </div>
-            <a href="{{ route('properties.index') }}" class="hidden md:inline-flex items-center gap-2 bg-slate-900 text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-slate-800 transition-colors">
-                View All
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <a href="{{ route('properties.index') }}" class="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-slate-600 transition-colors hover:text-ink">
+                View all {{ number_format($propertyCount) }} properties
+                <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
             </a>
         </div>
 
-        @if($properties->count() > 0)
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                @foreach($properties as $index => $property)
-                    @if($index === 0)
-                        <div class="md:col-span-2 lg:row-span-2">
-                            @include('realestate.components.property-card', ['property' => $property, 'large' => true])
+        @if($properties->isNotEmpty())
+            <div class="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach($properties as $property)
+                    @php
+                        $image = $property->displayImageUrl();
+                        $specs = [];
+                        if (($property->bedrooms ?? 0) > 0) {
+                            $specs[] = $property->bedrooms.' '.\Illuminate\Support\Str::plural('bed', $property->bedrooms);
+                        }
+                        if ($property->bathrooms) {
+                            $bathrooms = (float) $property->bathrooms;
+                            $bathLabel = fmod($bathrooms, 1.0) === 0.0
+                                ? (string) (int) $bathrooms
+                                : rtrim(rtrim(number_format($bathrooms, 1, '.', ''), '0'), '.');
+                            $specs[] = $bathLabel.' '.\Illuminate\Support\Str::plural('bath', (int) ceil($bathrooms));
+                        }
+                        if ($property->size_sqm) {
+                            $specs[] = number_format((float) $property->size_sqm).' sqm';
+                        }
+                        $statusLabel = config('properties.statuses.'.$property->status, ucfirst(str_replace('_', ' ', $property->status)));
+                    @endphp
+
+                    <a href="{{ route('properties.show', $property->slug) }}" class="group flex h-full flex-col">
+                        <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-sand">
+                            @if($image)
+                                <img src="{{ $image }}" alt="{{ $property->title }}" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]">
+                            @endif
                         </div>
-                    @else
-                        @include('realestate.components.property-card', ['property' => $property, 'large' => false])
-                    @endif
+
+                        <div class="flex flex-1 flex-col pt-4">
+                            <div class="flex items-center justify-between gap-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                                <span>{{ $property->development?->developer }}</span>
+                                <span>{{ $statusLabel }}</span>
+                            </div>
+
+                            <h3 class="mt-2 min-h-[3.35rem] font-display text-[1.55rem] font-semibold leading-[1.08] tracking-[-0.015em] text-ink transition-colors group-hover:text-forest">{{ $property->title }}</h3>
+                            <p class="mt-2 text-sm text-slate-500">{{ $property->city ?: 'Tatu City' }}</p>
+
+                            <div class="mt-auto flex items-end justify-between gap-4 border-t border-ink/10 pt-4">
+                                <p class="text-[1.05rem] font-semibold text-ink">KES {{ number_format((float) $property->price) }}</p>
+                                @if($specs)
+                                    <p class="text-right text-xs text-slate-500">{{ implode(' · ', $specs) }}</p>
+                                @endif
+                            </div>
+                        </div>
+                    </a>
                 @endforeach
             </div>
-
-            <div class="mt-8 text-center md:hidden">
-                <a href="{{ route('properties.index') }}" class="inline-flex items-center gap-2 bg-slate-900 text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-slate-800 transition-colors">
-                    View All Properties
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-            </div>
         @else
-            <div class="text-center py-24 bg-white rounded-4xl border border-slate-100">
-                <svg class="w-16 h-16 mx-auto text-slate-300 mb-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
-                <p class="text-slate-500 text-lg">No properties available yet.</p>
+            <div class="rounded-2xl border border-ink/10 bg-white p-12 text-center">
+                <p class="text-slate-500">Residences are being prepared for the portfolio.</p>
+                <a href="{{ route('properties.index') }}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ink">Browse properties <span aria-hidden="true">→</span></a>
             </div>
         @endif
     </div>

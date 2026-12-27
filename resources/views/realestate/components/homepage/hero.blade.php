@@ -1,55 +1,75 @@
-<section class="pt-28 pb-16 px-4 md:px-8">
-    <div class="max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            <div>
-                <div class="inline-flex items-center gap-2 bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-full mb-6 tracking-wider">
-                    <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
-                    TATU CITY — KENYA'S FIRST SEZ
+@php
+    $heroColumns = [
+        ['offset' => false, 'items' => collect(['porini-point', 'jabali-towers'])->map(fn ($slug) => $developments->firstWhere('slug', $slug))->filter()->values()],
+        ['offset' => true, 'items' => collect(['unity-parkside', 'silverhill'])->map(fn ($slug) => $developments->firstWhere('slug', $slug))->filter()->values()],
+    ];
+@endphp
+
+<section class="overflow-hidden px-4 pb-16 pt-28 md:px-8 md:pb-24 md:pt-32">
+    <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-12 lg:grid-cols-12 xl:gap-16">
+            <div class="lg:col-span-5 lg:pt-5">
+                <div class="mb-6 flex items-center gap-3">
+                    <span class="h-px w-8 bg-brass"></span>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">Spring Realty · Tatu City</p>
                 </div>
-                <h1 class="font-display text-5xl md:text-7xl font-bold tracking-tight leading-[0.95] mb-6">
-                    Invest in<br>Tatu City's<br>Finest Homes
+
+                <h1 class="font-display text-[3.35rem] font-semibold leading-[0.97] tracking-[-0.035em] text-ink sm:text-6xl xl:text-[4.25rem]">
+                    A considered<br>
+                    address in<br>
+                    <span class="font-normal italic text-forest">Tatu City.</span>
                 </h1>
-                <p class="text-slate-500 text-lg leading-relaxed mb-8 max-w-lg">
-                    Exclusive access to Jabali Towers, Porini Point, NEXT Amani, 156 Elara, and Kijani Ridge — premium developments in Kenya's 5,000-acre master-planned city. From studios to penthouses, serviced plots to luxury townhouses.
+
+                <p class="mt-7 max-w-md text-[1.05rem] leading-relaxed text-slate-600">
+                    Seven developments — from studio apartments to Georgian townhouses and serviced plots — brought together with clear, personal guidance.
                 </p>
-                <div class="flex flex-col sm:flex-row items-stretch gap-3 bg-white rounded-2xl border border-slate-200 p-2 max-w-lg">
-                    <div class="flex-1 flex items-center gap-3 px-4">
-                        <svg class="w-5 h-5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                        <input type="text" placeholder="Search Tatu City, Karen, Westlands..." class="w-full py-3 text-sm outline-none bg-transparent">
-                    </div>
-                    <button class="bg-slate-900 text-white px-6 py-3 rounded-xl font-semibold hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
-                        Search
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </button>
+
+                <div class="mt-8 flex flex-wrap items-center gap-3">
+                    <a href="{{ route('properties.index') }}" class="inline-flex items-center gap-2 rounded-lg bg-ink px-6 py-3.5 text-sm font-semibold text-bone transition-colors hover:bg-forest">
+                        Explore the portfolio
+                        <span aria-hidden="true">→</span>
+                    </a>
+                    <a href="{{ route('contact') }}" class="inline-flex items-center rounded-lg border border-ink/15 px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink/40 hover:bg-white/50">
+                        Speak to an adviser
+                    </a>
                 </div>
+
+                <dl class="mt-10 grid max-w-md grid-cols-3 gap-5 border-t border-ink/10 pt-6">
+                    <div>
+                        <dt class="text-[11px] uppercase tracking-[0.14em] text-slate-400">Developments</dt>
+                        <dd class="mt-1 font-display text-[1.75rem] font-semibold text-ink">{{ $developments->count() }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-[11px] leading-snug uppercase tracking-[0.14em] text-slate-400">Residences &amp; plots</dt>
+                        <dd class="mt-1 font-display text-[1.75rem] font-semibold text-ink">{{ number_format($propertyCount) }}</dd>
+                    </div>
+                    @if($entryPrice !== null)
+                        <div>
+                            <dt class="text-[11px] uppercase tracking-[0.14em] text-slate-400">Entry guide</dt>
+                            <dd class="mt-1 font-display text-[1.75rem] font-semibold text-ink">KES {{ number_format((float) $entryPrice / 1000000, 1) }}M</dd>
+                        </div>
+                    @endif
+                </dl>
             </div>
 
-            <div class="grid grid-cols-2 grid-rows-2 gap-4 h-[520px]">
-                <a href="{{ route('properties.index', ['type' => 'Jabali Towers']) }}" class="col-span-2 relative rounded-3xl overflow-hidden group">
-                    <img src="https://jabalitowers.com/wp-content/uploads/2025/11/jpeg-optimizer_residenceimg.png" alt="Jabali Towers" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-                    <div class="absolute bottom-5 left-5">
-                        <p class="text-white/70 text-xs font-bold uppercase tracking-widest mb-1">Now Selling</p>
-                        <p class="text-white text-xl font-bold">Jabali Towers — From KES 6.1M</p>
-                    </div>
-                    <div class="absolute top-5 left-5">
-                        <span class="bg-white/90 backdrop-blur text-slate-900 text-xs font-bold px-3 py-1.5 rounded-full">View All Developments →</span>
-                    </div>
-                </a>
-                <a href="{{ route('properties.index', ['type' => 'Porini Point']) }}" class="relative rounded-3xl overflow-hidden group">
-                    <img src="https://www.tatucity.com/wp-content/uploads/2025/11/251110_FINAL_Aerial1_PORINI-POINT-scaled.jpg" alt="Porini Point" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-                    <div class="absolute bottom-4 left-4">
-                        <p class="text-white text-lg font-bold">Porini Point</p>
-                    </div>
-                </a>
-                <a href="{{ route('properties.index', ['type' => 'NEXT Amani']) }}" class="relative rounded-3xl overflow-hidden group">
-                    <img src="https://static.tildacdn.one/tild3630-3833-4363-b161-356537633231/33.png" alt="NEXT Amani" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-                    <div class="absolute bottom-4 left-4">
-                        <p class="text-white text-lg font-bold">NEXT Amani</p>
-                    </div>
-                </a>
+            <div class="lg:col-span-7">
+                <div class="grid grid-cols-2 gap-4 sm:gap-5">
+                    @foreach($heroColumns as $column)
+                        <div class="space-y-5 {{ $column['offset'] ? 'pt-10 lg:pt-16' : '' }}">
+                            @foreach($column['items'] as $development)
+                                <a href="{{ route('properties.index', ['development' => $development->name]) }}" class="group block">
+                                    <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-sand">
+                                        <img src="{{ $development->heroImageUrl() }}" alt="{{ $development->name }}" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]">
+                                    </div>
+                                    <div class="mt-3 flex items-center justify-between gap-3">
+                                        <span class="font-display text-[1.22rem] font-semibold leading-tight text-ink">{{ $development->name }}</span>
+                                        <span class="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400 transition-colors group-hover:text-forest">View →</span>
+                                    </div>
+                                </a>
+                            @endforeach
+                        </div>
+                    @endforeach
+                </div>
             </div>
         </div>
     </div>

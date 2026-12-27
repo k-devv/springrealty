@@ -1,25 +1,13 @@
-<section class="py-12 bg-white border-b border-stone-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p class="text-center text-xs uppercase tracking-[0.2em] text-stone-400 mb-8 font-medium">Developments We Represent</p>
-        <div class="grid grid-cols-3 md:grid-cols-6 items-center gap-8 md:gap-12">
-            <a href="{{ route('properties.index', ['development' => 'Jabali Towers']) }}" class="flex justify-center items-center h-16 group">
-                <img src="https://jabalitowers.com/wp-content/uploads/2025/10/jabali_logo_white.png" alt="Jabali Towers" class="max-h-12 w-auto object-contain" style="filter: brightness(0) invert(0.2);">
-            </a>
-            <a href="{{ route('properties.index', ['development' => 'Porini Point']) }}" class="flex justify-center items-center h-16 group">
-                <img src="https://porinipoint.com/wp-content/themes/porini-point/img/logo-porini-point-g.svg" alt="Porini Point" class="max-h-14 w-auto object-contain">
-            </a>
-            <a href="{{ route('properties.index', ['development' => 'NEXT Amani']) }}" class="flex justify-center items-center h-16 group">
-                <span class="text-xl font-bold tracking-tight text-stone-800" style="font-family: 'Playfair Display', serif;">NEXT <span class="text-emerald-700">AMANI</span></span>
-            </a>
-            <a href="{{ route('properties.index', ['development' => '156 Elara']) }}" class="flex justify-center items-center h-16 group">
-                <span class="text-xl font-bold tracking-tight text-stone-800" style="font-family: 'Playfair Display', serif;">156 <span class="text-amber-700">ELARA</span></span>
-            </a>
-            <a href="{{ route('properties.index', ['development' => 'Kijani Ridge']) }}" class="flex justify-center items-center h-16 group">
-                <span class="text-xl font-bold tracking-tight text-stone-800" style="font-family: 'Playfair Display', serif;">Kijani <span class="text-teal-600">Ridge</span></span>
-            </a>
-            <a href="{{ route('properties.index', ['development' => 'Silverhill']) }}" class="flex justify-center items-center h-16 group">
-                <img src="https://unityhomes.co.ke/wp-content/uploads/2024/10/logo2018standard-transparency-v6.png" alt="Silverhill by Unity Homes" class="max-h-12 w-auto object-contain">
-            </a>
+<section class="border-y border-ink/10 bg-white/45">
+    <div class="mx-auto max-w-7xl px-4 py-7 md:px-8">
+        <p class="text-center text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-400">Developments represented</p>
+        <div class="mt-5 grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-4 lg:grid-cols-7">
+            @foreach($developments as $index => $development)
+                <a href="{{ route('properties.index', ['development' => $development->name]) }}" class="group flex items-baseline justify-center gap-2 text-center">
+                    <span class="text-[10px] tabular-nums text-slate-400">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                    <span class="font-display text-[1.05rem] font-medium text-slate-600 transition-colors group-hover:text-ink">{{ $development->name }}</span>
+                </a>
+            @endforeach
         </div>
     </div>
 </section>

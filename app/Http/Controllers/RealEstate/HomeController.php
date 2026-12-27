@@ -19,7 +19,9 @@ class HomeController extends Controller
             ->get();
 
         $developments = Development::query()->active()->get();
+        $propertyCount = Property::query()->count();
+        $entryPrice = Property::query()->min('price');
 
-        return view('realestate.pages.home', compact('properties', 'developments'));
+        return view('realestate.pages.home', compact('properties', 'developments', 'propertyCount', 'entryPrice'));
     }
 }

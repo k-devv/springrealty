@@ -11,8 +11,8 @@ use App\Admin\Http\Controllers\PropertyController;
 // ══════════════════════════════════════════════════════════════
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    // The actual work surface is the property list; no vanity stats landing page.
-    Route::redirect('/', '/admin/properties')->name('dashboard');
+    // Developments are the front door of the workspace; properties sit inside them.
+    Route::redirect('/', '/admin/developments')->name('dashboard');
 
     Route::resource('properties', PropertyController::class)
         ->except(['show'])

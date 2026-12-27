@@ -29,7 +29,7 @@
 
     <aside id="admin-sidebar" class="adm-sidebar" aria-label="Admin navigation">
         <div class="flex items-center justify-between px-5 pb-5 pt-6">
-            <a href="{{ route('admin.properties.index') }}" class="flex items-center gap-3 no-underline">
+            <a href="{{ route('admin.developments.index') }}" class="flex items-center gap-3 no-underline">
                 <span class="adm-brand-mark">SR</span>
                 <span class="block">
                     <span class="block text-sm font-bold leading-tight" style="color: var(--adm-ink)">Spring Realty</span>
@@ -43,15 +43,15 @@
 
         <nav class="flex-1 overflow-y-auto px-3 py-3.5">
             <p class="adm-nav-label">Portfolio</p>
-            <a href="{{ route('admin.properties.index') }}" class="adm-nav-link {{ $propertiesActive ? 'is-active' : '' }}">
-                <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m4.5-6H16.5m-1.5 3H16.5m-1.5 3H16.5M9 21v-3.75a1.5 1.5 0 011.5-1.5h3a1.5 1.5 0 011.5 1.5V21"/></svg>
-                <span class="flex-1">Properties</span>
-                <span class="text-[11px] font-medium tabular-nums" style="color: var(--adm-faint)">{{ number_format($navPropertyCount) }}</span>
-            </a>
             <a href="{{ route('admin.developments.index') }}" class="adm-nav-link {{ request()->routeIs('admin.developments.*') ? 'is-active' : '' }}">
                 <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5M4.5 21V8.25L12 3l7.5 5.25V21M9 9.75h1.5m-1.5 3h1.5m3-3H15m-1.5 3H15M10.5 21v-3.75h3V21"/></svg>
                 <span class="flex-1">Developments</span>
                 <span class="text-[11px] font-medium tabular-nums" style="color: var(--adm-faint)">{{ number_format($navDevelopmentCount) }}</span>
+            </a>
+            <a href="{{ route('admin.properties.index') }}" class="adm-nav-link {{ $propertiesActive ? 'is-active' : '' }}">
+                <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m4.5-6H16.5m-1.5 3H16.5m-1.5 3H16.5M9 21v-3.75a1.5 1.5 0 011.5-1.5h3a1.5 1.5 0 011.5 1.5V21"/></svg>
+                <span class="flex-1">Properties</span>
+                <span class="text-[11px] font-medium tabular-nums" style="color: var(--adm-faint)">{{ number_format($navPropertyCount) }}</span>
             </a>
 
             <p class="adm-nav-label mt-6">Activity</p>
@@ -92,7 +92,7 @@
                 <div class="hidden items-center gap-2 text-[11px] uppercase tracking-[0.16em] sm:flex" style="color: var(--adm-faint)">
                     <span>Admin</span>
                     <span>/</span>
-                    <span style="color: var(--adm-muted)">@yield('page-title', 'Properties')</span>
+                <span style="color: var(--adm-muted)">@yield('page-title', 'Developments')</span>
                 </div>
             </div>
 

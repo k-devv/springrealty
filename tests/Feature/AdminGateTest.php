@@ -36,11 +36,30 @@ class AdminGateTest extends TestCase
         $this->actingAs($admin)->get('/admin/properties')->assertOk()->assertSee('Properties');
     }
 
-    public function test_admin_root_opens_the_property_workspace(): void
+    public function test_admin_root_opens_the_development_workspace(): void
     {
         $admin = User::factory()->create(['is_admin' => true]);
 
-        $this->actingAs($admin)->get('/admin')->assertRedirect('/admin/properties');
+        $this->actingAs($admin)->get('/admin')->assertRedirect('/admin/developments');
+    }
+
+    public function test_already_signed_in_admin_visiting_login_is_sent_to_developer_workspace(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $this->actingAs($admin)->get('/login')->assertRedirect(route('admin.dashboard'));
+    }
+
+    public function test_admin_password_login_lands_on_the_admin_workspace(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true, 'password' => 'correct-password']);
+
+        $this->post('/login', [
+            'email' => $admin->email,
+            'password' => 'correct-password',
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticatedAs($admin);
     }
 
     public function test_sign_in_page_is_available_and_offers_google(): void

@@ -1,6 +1,7 @@
 # Spring Realty admin guide
 
-Sign in at `/login` and open `/admin`. The workspace opens on **Properties**.
+Sign in at `/login` and open `/admin`. The workspace opens on **Developments**:
+choose a development to manage all properties inside it.
 
 ## Daily tasks
 

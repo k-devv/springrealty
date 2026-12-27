@@ -16,6 +16,10 @@ class AuthController extends Controller
 
     public function showLogin()
     {
+        if (auth()->check() && auth()->user()->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
         return view('admin.pages.login');
     }
 
@@ -47,10 +51,10 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         if ($request->expectsJson() || $request->isXmlHttpRequest()) {
-            return response()->json(['redirect' => url('/')]);
+            return response()->json(['redirect' => route('admin.dashboard')]);
         }
 
-        return redirect()->intended('/');
+        return redirect()->intended(route('admin.dashboard'));
     }
 
     // ══════════════════════════════════════════════════════════════

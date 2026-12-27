@@ -38,7 +38,7 @@ production data or production uploads.
 ## Admin
 
 - `/login` — sign in
-- `/admin` — properties workspace
+- `/admin` — development-led admin workspace
 - `/admin/developments` — development manager
 - `/admin/properties?view=log` — newest edits in Nairobi time
 

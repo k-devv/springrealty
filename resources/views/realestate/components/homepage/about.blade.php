@@ -22,7 +22,8 @@
                 <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">The bigger picture</p>
             </div>
             <h2 class="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.025em] text-ink md:text-5xl">
-                A new city,<br>with room to live.
+                <span class="block">A new city,</span>
+                <span class="block">with room to live.</span>
             </h2>
             <p class="mt-6 text-base leading-relaxed text-slate-600">
                 Tatu City brings homes, schools, workplaces and open space together in a 5,000-acre master-planned district in Kiambu County, around half an hour from Nairobi's centre.

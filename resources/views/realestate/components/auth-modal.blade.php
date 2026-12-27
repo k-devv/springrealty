@@ -12,12 +12,12 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
 
-            {{-- Header image --}}
-            <div class="h-32 relative overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&h=300&fit=crop&q=80" alt="" class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                <div class="absolute bottom-4 left-6">
-                    <p class="text-white text-lg font-bold">Welcome to Spring Realty</p>
+            {{-- Header --}}
+            <div class="relative flex h-32 items-end overflow-hidden bg-ink px-6 pb-5">
+                <div class="pointer-events-none absolute inset-0" style="background: linear-gradient(135deg, #244238 0%, #17211B 72%);"></div>
+                <div class="relative">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-brass">Tatu City · Nairobi</p>
+                    <p class="mt-2 font-display text-2xl font-semibold leading-tight text-bone">Welcome to Spring Realty</p>
                 </div>
             </div>
 

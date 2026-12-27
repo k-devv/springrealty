@@ -22,7 +22,7 @@
                             <h3 class="font-display text-[1.55rem] font-semibold leading-tight text-ink">{{ $development->name }}</h3>
                             <p class="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">{{ $development->developer }}</p>
                         </div>
-                        <span class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/10 text-sm text-slate-500 transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-bone" aria-hidden="true">→</span>
+                        <span class="mt-2 shrink-0 text-base text-slate-400 transition-all duration-300 group-hover:translate-x-1 group-hover:text-ink" aria-hidden="true">→</span>
                     </div>
                     <p class="mt-3 text-sm leading-relaxed text-slate-500">{{ $development->tagline }}</p>
                 </a>

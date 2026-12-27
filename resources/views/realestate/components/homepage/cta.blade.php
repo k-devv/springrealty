@@ -11,7 +11,10 @@
                     <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-brass">Start a conversation</p>
                 </div>
 
-                <h2 class="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.025em] text-bone md:text-5xl">Find your place in <span class="font-normal italic">Tatu City.</span></h2>
+                <h2 class="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.025em] text-bone md:text-5xl">
+                    <span class="block">Find your place</span>
+                    <span class="block">in <span class="font-normal italic">Tatu City.</span></span>
+                </h2>
                 <p class="mt-5 max-w-lg text-[1.05rem] leading-relaxed text-bone/65">
                     Tell us what you are looking for and we will help you compare the right apartments, townhouses or serviced plots — clearly and without pressure.
                 </p>

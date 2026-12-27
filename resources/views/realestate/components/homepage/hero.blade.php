@@ -34,19 +34,19 @@
                     </a>
                 </div>
 
-                <dl class="mt-10 grid max-w-md grid-cols-3 gap-5 border-t border-ink/10 pt-6">
+                <dl class="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-ink/10 pt-6 sm:gap-5">
                     <div>
                         <dt class="text-[11px] uppercase tracking-[0.14em] text-slate-400">Developments</dt>
-                        <dd class="mt-1 font-display text-[1.75rem] font-semibold text-ink">{{ $developments->count() }}</dd>
+                        <dd class="mt-1 font-display text-[1.4rem] font-semibold text-ink sm:text-[1.75rem]">{{ $developments->count() }}</dd>
                     </div>
                     <div>
-                        <dt class="text-[11px] leading-snug uppercase tracking-[0.14em] text-slate-400">Residences &amp; plots</dt>
-                        <dd class="mt-1 font-display text-[1.75rem] font-semibold text-ink">{{ number_format($propertyCount) }}</dd>
+                        <dt class="text-[11px] uppercase tracking-[0.14em] text-slate-400">Homes &amp; plots</dt>
+                        <dd class="mt-1 font-display text-[1.4rem] font-semibold text-ink sm:text-[1.75rem]">{{ number_format($propertyCount) }}</dd>
                     </div>
                     @if($entryPrice !== null)
                         <div>
                             <dt class="text-[11px] uppercase tracking-[0.14em] text-slate-400">Entry guide</dt>
-                            <dd class="mt-1 font-display text-[1.75rem] font-semibold text-ink">KES {{ number_format((float) $entryPrice / 1000000, 1) }}M</dd>
+                            <dd class="mt-1 whitespace-nowrap font-display text-[1.4rem] font-semibold text-ink sm:text-[1.75rem]">KES {{ number_format((float) $entryPrice / 1000000, 1) }}M</dd>
                         </div>
                     @endif
                 </dl>
@@ -61,9 +61,9 @@
                                     <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-sand">
                                         <img src="{{ $development->heroImageUrl() }}" alt="{{ $development->name }}" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]">
                                     </div>
-                                    <div class="mt-3 flex items-center justify-between gap-3">
-                                        <span class="font-display text-[1.22rem] font-semibold leading-tight text-ink">{{ $development->name }}</span>
-                                        <span class="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400 transition-colors group-hover:text-forest">View →</span>
+                                    <div class="mt-3 flex items-center justify-between gap-2">
+                                        <span class="font-display text-[1.05rem] font-semibold leading-tight text-ink sm:text-[1.22rem]">{{ $development->name }}</span>
+                                        <span class="shrink-0 text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400 transition-colors group-hover:text-forest"><span class="hidden sm:inline">View </span><span aria-hidden="true">→</span></span>
                                     </div>
                                 </a>
                             @endforeach

@@ -40,6 +40,11 @@ class Development extends Model
         return $this->hasMany(Property::class);
     }
 
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
     public function images(): HasMany
     {
         return $this->hasMany(DevelopmentImage::class)->orderBy('position')->orderBy('id');

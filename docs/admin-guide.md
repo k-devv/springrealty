@@ -20,6 +20,9 @@ Click **Edit** on a row. Change only what is needed and click **Save Property**.
 The public page updates immediately. Changes are recorded in **Property Logs**
 with the time shown in Nairobi time.
 
+Filters apply immediately: choosing a Development, Unit Type or Status reloads
+the list with that filter, and typing in Search applies after a short pause.
+
 ### Manage images
 
 - Upload multiple images at once: JPG, PNG, WebP, AVIF or GIF, 5 MB maximum each.
@@ -34,10 +37,11 @@ Open **Developments**. The workspace has a searchable list of all developments
 on the left; tap one to see every property inside it on the right.
 
 - **Open** on a property card goes straight to that property's full editor.
-- **New Property** inside a selected development opens the create form with
-  that development already chosen.
 - **Edit development** manages its card/hero images and fallback gallery.
 - **Delete** on a property card removes that listing and its local images.
+
+Create new properties from the **Properties** tab. Choose the development in
+the property form; the listing then appears inside that development here.
 
 A development cannot be deleted while properties are assigned to it; move or
 delete those listings first.

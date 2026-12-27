@@ -59,3 +59,17 @@ if (developmentFilter) {
         empty?.classList.toggle('hidden', visible > 0);
     });
 }
+
+// Properties filters: dropdowns submit themselves; search applies after a short pause.
+document.querySelectorAll('form[data-auto-filter]').forEach((form) => {
+    const search = form.querySelector('[data-auto-search]');
+    if (!search) return;
+
+    let timer;
+    search.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            form.requestSubmit();
+        }, 550);
+    });
+});

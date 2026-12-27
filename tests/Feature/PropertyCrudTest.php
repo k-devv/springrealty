@@ -69,6 +69,17 @@ class PropertyCrudTest extends TestCase
             ->assertViewHas('properties', fn ($properties) => $properties->first()->title === 'Log Home 16');
     }
 
+    public function test_property_filters_apply_without_an_apply_button(): void
+    {
+        $response = $this->get(route('admin.properties.index'));
+
+        $response->assertOk()
+            ->assertSee('data-auto-filter', false)
+            ->assertSee('data-auto-search', false)
+            ->assertSee('onchange="this.form.submit()"', false)
+            ->assertDontSee('Apply filters');
+    }
+
     public function test_a_property_can_be_created_with_clean_features_and_images(): void
     {
         $development = Development::where('slug', 'jabali-towers')->firstOrFail();
@@ -96,17 +107,6 @@ class PropertyCrudTest extends TestCase
             );
             Storage::disk('images')->assertExists(Str::after($image->path, 'images/'));
         }
-    }
-
-    public function test_create_form_can_be_preassigned_from_a_development(): void
-    {
-        $development = Development::where('slug', 'next-amani')->firstOrFail();
-
-        $response = $this->get(route('admin.properties.create', ['development' => $development->id]));
-
-        $response->assertOk();
-        $this->assertSame($development->id, $response->viewData('property')->development_id);
-        $response->assertSee('value="'.$development->id.'" selected', false);
     }
 
     public function test_edit_page_renders_for_both_legacy_pipe_strings_and_json_features(): void

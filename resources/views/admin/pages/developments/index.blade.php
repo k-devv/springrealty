@@ -60,10 +60,6 @@
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <a href="{{ route('admin.developments.edit', $activeDevelopment) }}" class="adm-btn adm-btn-secondary">Edit development</a>
-                            <a href="{{ route('admin.properties.create', ['development' => $activeDevelopment->id]) }}" class="adm-btn adm-btn-primary">
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
-                                New Property
-                            </a>
                         </div>
                     </div>
 
@@ -143,8 +139,7 @@
                                     <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m4.5-6H16.5m-1.5 3H16.5m-1.5 3H16.5M9 21v-3.75a1.5 1.5 0 011.5-1.5h3a1.5 1.5 0 011.5 1.5V21"/></svg>
                                 </span>
                                 <h3 class="adm-card-title">No properties in {{ $activeDevelopment->name }} yet</h3>
-                                <p class="adm-card-note mb-5 max-w-md">Create the first listing here and it will be assigned to this development automatically.</p>
-                                <a href="{{ route('admin.properties.create', ['development' => $activeDevelopment->id]) }}" class="adm-btn adm-btn-primary">Add the first property</a>
+                                <p class="adm-card-note max-w-md">New properties are created from the Properties tab. Once assigned to this development, they will appear here.</p>
                             </div>
                         </div>
                     @endif

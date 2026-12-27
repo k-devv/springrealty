@@ -59,14 +59,14 @@ class DevelopmentCrudTest extends TestCase
             ->assertSee('Jabali Workspace Unit')
             ->assertDontSee('Next Amani Workspace Unit')
             ->assertSee('Edit development')
-            ->assertSee('New Property')
-            ->assertSee(route('admin.properties.create', ['development' => $jabali->id]), false);
+            ->assertDontSee('New Property')
+            ->assertDontSee(route('admin.properties.create'), false);
 
         $selected = $this->get(route('admin.developments.index', ['development' => $next->id]));
         $selected->assertOk()
             ->assertSee('Next Amani Workspace Unit')
             ->assertDontSee('Jabali Workspace Unit')
-            ->assertSee(route('admin.properties.create', ['development' => $next->id]), false)
+            ->assertDontSee(route('admin.properties.create'), false)
             ->assertViewHas('activeDevelopment', fn (Development $development) => $development->id === $next->id);
     }
 

@@ -17,14 +17,14 @@
     </div>
 
     <div class="adm-card-flat mb-5 p-4">
-        <form method="GET" action="{{ route('admin.properties.index') }}" class="flex flex-col gap-3 lg:flex-row lg:items-end">
+        <form method="GET" action="{{ route('admin.properties.index') }}" data-auto-filter class="flex flex-col gap-3 lg:flex-row lg:items-end">
             <div class="min-w-[13rem] flex-1">
                 <label for="filter-search" class="adm-label">Search</label>
-                <input id="filter-search" type="search" name="search" value="{{ request('search') }}" class="adm-input" placeholder="Title, description, address or developer">
+                <input id="filter-search" type="search" name="search" value="{{ request('search') }}" data-auto-search class="adm-input" placeholder="Title, description, address or developer">
             </div>
             <div class="lg:w-48">
                 <label for="filter-development" class="adm-label">Development</label>
-                <select id="filter-development" name="development" class="adm-select">
+                <select id="filter-development" name="development" onchange="this.form.submit()" class="adm-select">
                     <option value="">All developments</option>
                     @foreach($developments as $development)
                         <option value="{{ $development->id }}" {{ (string) request('development') === (string) $development->id ? 'selected' : '' }}>{{ $development->name }}</option>
@@ -33,7 +33,7 @@
             </div>
             <div class="lg:w-40">
                 <label for="filter-unit" class="adm-label">Unit type</label>
-                <select id="filter-unit" name="unit_type" class="adm-select">
+                <select id="filter-unit" name="unit_type" onchange="this.form.submit()" class="adm-select">
                     <option value="">All unit types</option>
                     @foreach($unitTypes as $value => $label)
                         <option value="{{ $value }}" {{ request('unit_type') === $value ? 'selected' : '' }}>{{ $label }}</option>
@@ -42,19 +42,21 @@
             </div>
             <div class="lg:w-36">
                 <label for="filter-status" class="adm-label">Status</label>
-                <select id="filter-status" name="status" class="adm-select">
+                <select id="filter-status" name="status" onchange="this.form.submit()" class="adm-select">
                     <option value="">Any status</option>
                     @foreach($statuses as $value => $label)
                         <option value="{{ $value }}" {{ request('status') === $value ? 'selected' : '' }}>{{ $label }}</option>
                     @endforeach
                 </select>
             </div>
-            <div class="flex items-center gap-2">
-                <button type="submit" class="adm-btn adm-btn-secondary">Apply filters</button>
-                @if(request()->filled('search') || request()->filled('development') || request()->filled('unit_type') || request()->filled('status'))
+            @if(request()->filled('search') || request()->filled('development') || request()->filled('unit_type') || request()->filled('status'))
+                <div class="flex items-center gap-2">
                     <a href="{{ route('admin.properties.index') }}" class="adm-btn adm-btn-ghost">Clear</a>
-                @endif
-            </div>
+                </div>
+            @endif
+            <noscript>
+                <p class="text-xs" style="color: var(--adm-faint)">Enable JavaScript to apply filters automatically.</p>
+            </noscript>
         </form>
     </div>
 

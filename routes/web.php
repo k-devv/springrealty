@@ -23,11 +23,7 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/properties', [PropertyController::class, 'index'])->name('properties.index');
 Route::get('/properties/{property}', [PropertyController::class, 'show'])->name('properties.show');
-Route::get('/contact', function () {
-    return view('realestate.pages.contact');
-})->name('contact');
-Route::get('/about', function () {
-    return view('realestate.pages.about');
-})->name('about');
+Route::view('/contact', 'realestate.pages.contact')->name('contact');
+Route::view('/about', 'realestate.pages.about')->name('about');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');

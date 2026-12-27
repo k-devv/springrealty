@@ -7,20 +7,37 @@ use App\Admin\Services\DevelopmentService;
 use App\Http\Controllers\Controller;
 use App\Models\Development;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DevelopmentController extends Controller
 {
     public function __construct(private readonly DevelopmentService $developments) {}
 
-    public function index(): View
+    public function index(Request $request): View
     {
+        $developments = Development::query()
+            ->withCount('properties')
+            ->orderBy('position')
+            ->orderBy('id')
+            ->get();
+
+        $requestedId = $request->integer('development');
+        $activeDevelopment = $developments->firstWhere('id', $requestedId) ?? $developments->first();
+
+        $properties = $activeDevelopment
+            ? $activeDevelopment->properties()
+                ->with(['images', 'development.images'])
+                ->orderByDesc('updated_at')
+                ->orderByDesc('id')
+                ->paginate(15)
+                ->withQueryString()
+            : null;
+
         return view('admin.pages.developments.index', [
-            'developments' => Development::query()
-                ->withCount('properties')
-                ->orderBy('position')
-                ->orderBy('id')
-                ->paginate(15),
+            'developments' => $developments,
+            'activeDevelopment' => $activeDevelopment,
+            'properties' => $properties,
         ]);
     }
 

@@ -98,6 +98,17 @@ class PropertyCrudTest extends TestCase
         }
     }
 
+    public function test_create_form_can_be_preassigned_from_a_development(): void
+    {
+        $development = Development::where('slug', 'next-amani')->firstOrFail();
+
+        $response = $this->get(route('admin.properties.create', ['development' => $development->id]));
+
+        $response->assertOk();
+        $this->assertSame($development->id, $response->viewData('property')->development_id);
+        $response->assertSee('value="'.$development->id.'" selected', false);
+    }
+
     public function test_edit_page_renders_for_both_legacy_pipe_strings_and_json_features(): void
     {
         $development = Development::firstOrFail();

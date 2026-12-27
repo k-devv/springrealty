@@ -63,14 +63,21 @@ class PropertyController extends Controller
         ]);
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
+        $defaults = [
+            'status' => 'for_sale',
+            'featured' => false,
+            'is_featured_development' => false,
+        ];
+
+        $developmentId = $request->integer('development');
+        if ($developmentId && Development::query()->whereKey($developmentId)->exists()) {
+            $defaults['development_id'] = $developmentId;
+        }
+
         return view('admin.pages.properties.create', [
-            'property' => new Property([
-                'status' => 'for_sale',
-                'featured' => false,
-                'is_featured_development' => false,
-            ]),
+            'property' => new Property($defaults),
             ...$this->formData(),
         ]);
     }

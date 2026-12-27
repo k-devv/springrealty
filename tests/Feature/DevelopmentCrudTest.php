@@ -45,22 +45,48 @@ class DevelopmentCrudTest extends TestCase
         $this->assertSame('Unity Homes', $developments->firstWhere('name', 'Unity Parkside')->developer);
     }
 
-    public function test_development_list_paginates_at_fifteen_with_polished_links(): void
+    public function test_development_workspace_lists_only_properties_inside_the_selected_development(): void
     {
-        for ($i = 1; $i <= 9; $i++) {
-            Development::create([
-                'name' => 'Extra Development '.$i,
-                'slug' => 'extra-development-'.$i,
-                'is_active' => true,
-                'position' => 7 + $i,
-            ]);
+        $jabali = Development::where('slug', 'jabali-towers')->firstOrFail();
+        $next = Development::where('slug', 'next-amani')->firstOrFail();
+
+        $this->makeProperty($jabali, 'Jabali Workspace Unit');
+        $this->makeProperty($next, 'Next Amani Workspace Unit');
+
+        $default = $this->get(route('admin.developments.index'));
+        $default->assertOk()
+            ->assertSee('Browse by development')
+            ->assertSee('Jabali Workspace Unit')
+            ->assertDontSee('Next Amani Workspace Unit')
+            ->assertSee('Edit development')
+            ->assertSee('New Property')
+            ->assertSee(route('admin.properties.create', ['development' => $jabali->id]), false);
+
+        $selected = $this->get(route('admin.developments.index', ['development' => $next->id]));
+        $selected->assertOk()
+            ->assertSee('Next Amani Workspace Unit')
+            ->assertDontSee('Jabali Workspace Unit')
+            ->assertSee(route('admin.properties.create', ['development' => $next->id]), false)
+            ->assertViewHas('activeDevelopment', fn (Development $development) => $development->id === $next->id);
+    }
+
+    public function test_properties_inside_a_selected_development_paginate_at_fifteen(): void
+    {
+        $development = Development::where('slug', 'next-amani')->firstOrFail();
+
+        for ($i = 1; $i <= 16; $i++) {
+            $this->makeProperty($development, 'Inside Development '.$i);
         }
 
-        $response = $this->get(route('admin.developments.index'));
-        $response->assertOk()
+        $pageOne = $this->get(route('admin.developments.index', ['development' => $development->id]));
+        $pageOne->assertOk()
             ->assertSee('Showing 1–15 of 16')
             ->assertSee('aria-label="Go to page 2"', false);
-        $this->assertCount(15, $response->viewData('developments')->items());
+        $this->assertCount(15, $pageOne->viewData('properties')->items());
+
+        $pageTwo = $this->get(route('admin.developments.index', ['development' => $development->id, 'page' => 2]));
+        $pageTwo->assertOk()->assertSee('Showing 16–16 of 16');
+        $this->assertCount(1, $pageTwo->viewData('properties')->items());
     }
 
     public function test_a_development_can_be_created_with_signature_and_gallery_images(): void
@@ -189,5 +215,20 @@ class DevelopmentCrudTest extends TestCase
         foreach ($paths as $path) {
             Storage::disk('images')->assertMissing(Str::after($path, 'images/'));
         }
+    }
+
+    private function makeProperty(Development $development, string $title): Property
+    {
+        return Property::create([
+            'development_id' => $development->id,
+            'title' => $title,
+            'description' => 'A sample property inside '.$development->name.'.',
+            'price' => 6100000,
+            'status' => 'for_sale',
+            'unit_type' => 'studio',
+            'bedrooms' => 1,
+            'bathrooms' => 1,
+            'size_sqm' => 72,
+        ]);
     }
 }

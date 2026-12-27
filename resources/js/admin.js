@@ -39,3 +39,23 @@ document.querySelectorAll('input[type="file"][data-preview-target]').forEach((in
         });
     });
 });
+
+// Development workspace: filter the left-hand list without leaving the page.
+const developmentFilter = document.getElementById('development-filter');
+if (developmentFilter) {
+    const options = Array.from(document.querySelectorAll('[data-development-option]'));
+    const empty = document.getElementById('development-filter-empty');
+
+    developmentFilter.addEventListener('input', () => {
+        const query = developmentFilter.value.trim().toLowerCase();
+        let visible = 0;
+
+        options.forEach((option) => {
+            const match = option.dataset.developmentSearch.includes(query);
+            option.classList.toggle('hidden', !match);
+            if (match) visible++;
+        });
+
+        empty?.classList.toggle('hidden', visible > 0);
+    });
+}

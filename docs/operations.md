@@ -31,6 +31,7 @@ test passes.
    php artisan images:localize
    php artisan images:audit
    php artisan optimize:clear
+   php artisan optimize
    ```
 
 7. Reload Nginx only after `nginx -t` passes.

@@ -1,8 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\admin\DashboardController;
-use App\Http\Controllers\admin\PropertyController;
+use App\Admin\Http\Controllers\DevelopmentController;
+use App\Admin\Http\Controllers\PropertyController;
 
 // ══════════════════════════════════════════════════════════════
 //  ADMIN PANEL — /admin/* (requires auth + admin middleware)
@@ -11,14 +11,14 @@ use App\Http\Controllers\admin\PropertyController;
 // ══════════════════════════════════════════════════════════════
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    // Dashboard
-    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    // The actual work surface is the property list; no vanity stats landing page.
+    Route::redirect('/', '/admin/properties')->name('dashboard');
 
-    // Properties
-    Route::get('/properties', [PropertyController::class, 'index'])->name('properties.index');
-    Route::get('/properties/create', [PropertyController::class, 'create'])->name('properties.create');
-    Route::post('/properties', [PropertyController::class, 'store'])->name('properties.store');
-    Route::get('/properties/{property}/edit', [PropertyController::class, 'edit'])->name('properties.edit');
-    Route::put('/properties/{property}', [PropertyController::class, 'update'])->name('properties.update');
-    Route::delete('/properties/{property}', [PropertyController::class, 'destroy'])->name('properties.destroy');
+    Route::resource('properties', PropertyController::class)
+        ->except(['show'])
+        ->names('properties');
+
+    Route::resource('developments', DevelopmentController::class)
+        ->except(['show'])
+        ->names('developments');
 });

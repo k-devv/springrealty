@@ -37,7 +37,7 @@ $jsonLd = [
             '@type' => 'City',
             'name' => 'Nairobi',
         ],
-        'knowsAbout' => ['Tatu City', 'Jabali Towers', 'Porini Point', 'NEXT Amani', '156 Elara', 'Kijani Ridge', 'Silverhill', 'Unity Parkside'],
+        'knowsAbout' => array_merge(['Tatu City'], $developments->pluck('name')->all()),
     ],
     [
         '@context' => 'https://schema.org',

@@ -1,10 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\RealEstate\HomeController;
 use App\Http\Controllers\RealEstate\PropertyController;
 use App\Http\Controllers\RealEstate\SitemapController;
-use App\Http\Controllers\admin\AuthController;
 
 // ══════════════════════════════════════════════════════════════
 //  PUBLIC AUTH — Login/Logout/Google (accessible by anyone)
@@ -14,8 +14,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('admin.logout');
 Route::get('/auth/google', [AuthController::class, 'googleRedirect'])->name('admin.auth.google');
 Route::get('/auth/google/callback', [AuthController::class, 'googleCallback'])->name('admin.auth.google.callback');
 
-// Alias: auth middleware expects a "login" named route for redirects
-Route::get('/login', fn () => redirect()->route('home'))->name('login');
+// Standard sign-in page (also the redirect target for protected admin routes).
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 
 // ══════════════════════════════════════════════════════════════
 //  PUBLIC REAL ESTATE ROUTES

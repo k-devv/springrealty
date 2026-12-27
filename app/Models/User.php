@@ -41,7 +41,8 @@ class User extends Authenticatable
             return true;
         }
 
-        $adminEmails = array_map('trim', explode(',', env('ADMIN_EMAILS', '')));
-        return in_array($this->email, $adminEmails);
+        $adminEmails = array_filter(array_map('trim', (array) config('auth.admin_emails', [])));
+
+        return in_array($this->email, $adminEmails, true);
     }
 }

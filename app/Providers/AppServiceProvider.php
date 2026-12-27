@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\Development;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\View;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +21,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        View::composer([
+            'realestate.components.navbar',
+            'realestate.components.footer',
+        ], function ($view): void {
+            $view->with('navDevelopments', Development::query()->active()->get());
+        });
     }
 }

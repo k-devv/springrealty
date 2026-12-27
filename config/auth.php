@@ -114,4 +114,17 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Bootstrap admin emails
+    |--------------------------------------------------------------------------
+    |
+    | Comma-separated emails allowed into the admin before their database
+    | account explicitly has is_admin set. Read through config so config:cache
+    | is safe.
+    |
+    */
+
+    'admin_emails' => array_filter(array_map('trim', explode(',', (string) env('ADMIN_EMAILS', '')))),
+
 ];

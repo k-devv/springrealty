@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\RealEstate;
 
 use App\Http\Controllers\Controller;
+use App\Models\Development;
 use App\Models\Property;
 use Illuminate\Http\Request;
 
@@ -10,14 +11,19 @@ class PropertyController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Property::with('images');
+        $query = Property::with(['images', 'development.images']);
+        $developments = Development::query()->active()->get();
+        $activeDevelopment = null;
 
-        if ($request->filled('development')) {
-            $query->where('property_type', $request->development);
-        }
+        $requestedDevelopment = $request->input('development', $request->input('type'));
 
-        if ($request->filled('type')) {
-            $query->where('property_type', $request->type);
+        if (is_string($requestedDevelopment) && trim($requestedDevelopment) !== '') {
+            $activeDevelopment = $developments->firstWhere('name', $requestedDevelopment);
+            if ($activeDevelopment) {
+                $query->where('development_id', $activeDevelopment->id);
+            } else {
+                $query->whereRaw('1 = 0');
+            }
         }
 
         if ($request->filled('unit_type')) {
@@ -30,19 +36,19 @@ class PropertyController extends Controller
 
         $properties = $query->latest()->paginate(9)->withQueryString();
 
-        return view('realestate.pages.properties', compact('properties'));
+        return view('realestate.pages.properties', compact('properties', 'developments', 'activeDevelopment'));
     }
 
     public function show($identifier)
     {
-        $property = Property::with('images')
+        $property = Property::with(['images', 'development.images'])
             ->where('id', $identifier)
             ->orWhere('slug', $identifier)
             ->firstOrFail();
 
-        $relatedProperties = Property::with('images')
+        $relatedProperties = Property::with(['images', 'development.images'])
             ->where('id', '!=', $property->id)
-            ->where('property_type', $property->property_type)
+            ->where('development_id', $property->development_id)
             ->latest()
             ->take(3)
             ->get();

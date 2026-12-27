@@ -1,5 +1,5 @@
 @php
-    $developments = ['Jabali Towers', 'Porini Point', 'NEXT Amani', '156 Elara', 'Kijani Ridge', 'Silverhill', 'Unity Parkside'];
+    $developmentNames = $developments->pluck('name');
     $unitTypes = ['studio', '1-bedroom', '2-bedroom', '3-bedroom', 'duplex', 'penthouse', 'townhouse', 'plot'];
 @endphp
 
@@ -10,8 +10,8 @@
                 <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5 block">Development</label>
                 <select name="type" onchange="this.form.submit()" class="w-full bg-slate-50 border-0 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-slate-200 outline-none">
                     <option value="">All Developments</option>
-                    @foreach($developments as $dev)
-                        <option value="{{ $dev }}" {{ request('type', request('development')) == $dev ? 'selected' : '' }}>{{ $dev }}</option>
+                    @foreach($developmentNames as $devName)
+                        <option value="{{ $devName }}" {{ request('type', request('development')) == $devName ? 'selected' : '' }}>{{ $devName }}</option>
                     @endforeach
                 </select>
             </div>

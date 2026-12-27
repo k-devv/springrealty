@@ -22,13 +22,9 @@
             <div>
                 <h4 class="font-bold text-slate-900 mb-4">Developments</h4>
                 <ul class="space-y-3">
-                    <li><a href="{{ route('properties.index', ['development' => 'Jabali Towers']) }}" class="text-slate-500 hover:text-slate-900 transition-colors text-sm">Jabali Towers</a></li>
-                    <li><a href="{{ route('properties.index', ['development' => 'Porini Point']) }}" class="text-slate-500 hover:text-slate-900 transition-colors text-sm">Porini Point</a></li>
-                    <li><a href="{{ route('properties.index', ['development' => 'NEXT Amani']) }}" class="text-slate-500 hover:text-slate-900 transition-colors text-sm">NEXT Amani</a></li>
-                    <li><a href="{{ route('properties.index', ['development' => '156 Elara']) }}" class="text-slate-500 hover:text-slate-900 transition-colors text-sm">156 Elara</a></li>
-                    <li><a href="{{ route('properties.index', ['development' => 'Kijani Ridge']) }}" class="text-slate-500 hover:text-slate-900 transition-colors text-sm">Kijani Ridge</a></li>
-                    <li><a href="{{ route('properties.index', ['development' => 'Silverhill']) }}" class="text-slate-500 hover:text-slate-900 transition-colors text-sm">Silverhill</a></li>
-                    <li><a href="{{ route('properties.index', ['development' => 'Unity Parkside']) }}" class="text-slate-500 hover:text-slate-900 transition-colors text-sm">Unity Parkside</a></li>
+                    @foreach($navDevelopments as $navDevelopment)
+                        <li><a href="{{ route('properties.index', ['development' => $navDevelopment->name]) }}" class="text-slate-500 hover:text-slate-900 transition-colors text-sm">{{ $navDevelopment->name }}</a></li>
+                    @endforeach
                 </ul>
             </div>
 

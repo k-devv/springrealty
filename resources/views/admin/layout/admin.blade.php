@@ -3,128 +3,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin') - Spring Realty</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('title', 'Admin') · Spring Realty</title>
+    <link rel="icon" type="image/png" href="{{ asset('fav.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    @vite(['resources/css/admin.css', 'resources/js/admin.js'])
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['DM Sans', 'sans-serif'] },
-                    borderRadius: { '4xl': '2rem' }
-                }
-            }
+        // Dark is the default. Light is opt-in only when the admin chooses it.
+        if (document.cookie.split('; ').includes('admin-theme=light')) {
+            document.documentElement.classList.add('theme-light');
         }
     </script>
-    <style>
-        * { -webkit-font-smoothing: antialiased; }
-        .scrollbar-hide::-webkit-scrollbar { display: none; }
-        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-    </style>
 </head>
-<body class="bg-[#f5f3ef] text-slate-900 font-sans antialiased">
+<body class="adm-body">
+    <div id="admin-sidebar-overlay" class="adm-sidebar-overlay hidden" aria-hidden="true"></div>
 
-    {{-- Mobile overlay --}}
-    <div id="sidebar-overlay" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-40 lg:hidden" onclick="toggleSidebar()"></div>
+    <aside id="admin-sidebar" class="adm-sidebar" aria-label="Admin navigation">
+        <div class="flex items-center justify-between px-5 pb-5 pt-6">
+            <a href="{{ route('admin.properties.index') }}" class="flex items-center gap-3 no-underline">
+                <span class="adm-brand-mark">SR</span>
+                <span class="block">
+                    <span class="block text-sm font-bold leading-tight" style="color: var(--adm-ink)">Spring Realty</span>
+                    <span class="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.16em]" style="color: var(--adm-faint)">Admin workspace</span>
+                </span>
+            </a>
+            <button type="button" onclick="document.getElementById('admin-sidebar').classList.remove('is-open'); document.getElementById('admin-sidebar-overlay').classList.add('hidden');" class="adm-icon-btn lg:hidden" aria-label="Close menu">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
 
-    {{-- Sidebar --}}
-    <aside id="sidebar" class="fixed top-0 left-0 h-full w-72 bg-white border-r border-slate-100 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
-        <div class="flex flex-col h-full">
-            {{-- Logo --}}
-            <div class="p-6 border-b border-slate-100">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center">
-                        <span class="text-white font-bold text-sm">SR</span>
-                    </div>
-                    <div>
-                        <span class="text-sm font-bold block leading-tight">Spring Realty</span>
-                        <span class="text-[11px] text-slate-400 font-medium">Admin Panel</span>
-                    </div>
-                </a>
-            </div>
+        <nav class="flex-1 overflow-y-auto px-3 py-3">
+            <p class="adm-nav-label">Workspace</p>
+            <a href="{{ route('admin.properties.index') }}" class="adm-nav-link {{ request()->routeIs('admin.properties.*') ? 'is-active' : '' }}">
+                <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m4.5-6H16.5m-1.5 3H16.5m-1.5 3H16.5M9 21v-3.75a1.5 1.5 0 011.5-1.5h3a1.5 1.5 0 011.5 1.5V21"/></svg>
+                Properties
+            </a>
+            <a href="{{ route('admin.developments.index') }}" class="adm-nav-link {{ request()->routeIs('admin.developments.*') ? 'is-active' : '' }}">
+                <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5M4.5 21V8.25L12 3l7.5 5.25V21M9 9.75h1.5m-1.5 3h1.5m3-3H15m-1.5 3H15M10.5 21v-3.75h3V21"/></svg>
+                Developments
+            </a>
+        </nav>
 
-            {{-- Nav --}}
-            <nav class="flex-1 p-4 space-y-1 scrollbar-hide overflow-y-auto">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors {{ request()->routeIs('admin.dashboard') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-50' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                    Dashboard
-                </a>
-                <a href="{{ route('admin.properties.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors {{ request()->routeIs('admin.properties.*') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-50' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-                    Properties
-                </a>
-            </nav>
+        <div class="mt-auto space-y-2 border-t px-3.5 py-4" style="border-color: var(--adm-line)">
+            <a href="{{ route('home') }}" target="_blank" rel="noopener" class="adm-footer-link">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5M10.5 13.5L20.25 3.75M15.75 3.75h4.5v4.5"/></svg>
+                Back to website
+            </a>
 
-            {{-- Footer --}}
-            <div class="p-4 border-t border-slate-100 space-y-2">
-                <a href="{{ route('home') }}" target="_blank" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                    Back to Site
-                </a>
+            <div class="adm-user-card">
+                <span class="adm-avatar">{{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 1)) }}</span>
+                <div class="min-w-0 flex-1">
+                    <p class="truncate text-xs font-semibold" style="color: var(--adm-ink)">{{ auth()->user()->name ?? 'Administrator' }}</p>
+                    <p class="mt-0.5 text-[10px] uppercase tracking-[0.12em]" style="color: var(--adm-faint)">Administrator</p>
+                </div>
                 <form method="POST" action="{{ route('admin.logout') }}">
                     @csrf
-                    <button type="submit" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-red-50 hover:text-red-600 transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-                        Sign Out
+                    <button type="submit" class="adm-icon-btn !h-8 !w-8 !rounded-full" title="Sign out" aria-label="Sign out">
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6A2.25 2.25 0 005.25 5.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3-3H9m9 0l-3-3m3 3l-3 3"/></svg>
                     </button>
                 </form>
             </div>
         </div>
     </aside>
 
-    {{-- Main content --}}
-    <div class="lg:ml-72 min-h-screen">
-        {{-- Top bar --}}
-        <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-slate-100">
-            <div class="flex items-center justify-between px-6 py-4">
-                <div class="flex items-center gap-4">
-                    <button onclick="toggleSidebar()" class="lg:hidden p-2 text-slate-600 hover:text-slate-900">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-                    </button>
-                    <h1 class="text-lg font-bold">@yield('page-title', 'Dashboard')</h1>
+    <div class="adm-main">
+        <header class="adm-topbar">
+            <div class="flex min-w-0 items-center gap-3">
+                <button type="button" data-sidebar-toggle class="adm-icon-btn lg:hidden" aria-label="Open menu">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+                </button>
+                <div class="hidden items-center gap-2 text-[11px] uppercase tracking-[0.16em] sm:flex" style="color: var(--adm-faint)">
+                    <span>Admin</span>
+                    <span>/</span>
+                    <span style="color: var(--adm-muted)">@yield('page-title', 'Properties')</span>
                 </div>
-                <div class="flex items-center gap-3">
-                    <span class="text-sm text-slate-500 hidden sm:block">{{ auth()->user()->name }}</span>
-                    <div class="w-9 h-9 bg-slate-900 rounded-full flex items-center justify-center">
-                        <span class="text-white text-sm font-bold">{{ substr(auth()->user()->name, 0, 1) }}</span>
-                    </div>
-                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <button type="button" id="admin-theme-toggle" class="adm-icon-btn" aria-label="Toggle light and dark mode" title="Toggle light and dark mode">
+                    <svg class="adm-theme-moon h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 15a9.72 9.72 0 01-3.75.75 9.75 9.75 0 01-9.75-9.75c0-1.33.27-2.6.75-3.75A9.75 9.75 0 003 11.25C3 16.64 7.36 21 12.75 21A9.75 9.75 0 0021.75 15z"/></svg>
+                    <svg class="adm-theme-sun h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.36.39l-1.59 1.59M21 12h-2.25m-.39 6.36l-1.59-1.59M12 18.75V21m-4.77-4.23l-1.59 1.59M5.25 12H3m4.23-4.77L5.64 5.64M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+                </button>
+                <span class="hidden text-xs md:inline" style="color: var(--adm-faint)">{{ auth()->user()->name ?? '' }}</span>
+                <span class="adm-avatar">{{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 1)) }}</span>
             </div>
         </header>
 
-        {{-- Flash messages --}}
-        @if(session('success'))
-            <div class="mx-6 mt-4 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm px-5 py-3 rounded-2xl">
-                {{ session('success') }}
-            </div>
-        @endif
+        <main class="adm-content">
+            @if(session('success'))
+                <div class="adm-alert adm-alert-success" role="status">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>{{ session('success') }}</span>
+                </div>
+            @endif
 
-        @if($errors->any())
-            <div class="mx-6 mt-4 bg-red-50 border border-red-200 text-red-700 text-sm px-5 py-3 rounded-2xl">
-                <ul class="list-disc list-inside">
-                    @foreach($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+            @if(session('error'))
+                <div class="adm-alert adm-alert-danger" role="alert">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>{{ session('error') }}</span>
+                </div>
+            @endif
 
-        {{-- Page content --}}
-        <main class="p-6">
+            @if($errors->any())
+                <div class="adm-alert adm-alert-danger" role="alert">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <div>
+                        <p class="font-semibold">Please correct the highlighted details.</p>
+                        <ul class="mt-1 list-inside list-disc space-y-0.5">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                </div>
+            @endif
+
             @yield('content')
         </main>
     </div>
-
-    <script>
-        function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('sidebar-overlay');
-            sidebar.classList.toggle('-translate-x-full');
-            overlay.classList.toggle('hidden');
-        }
-    </script>
-    @yield('scripts')
 </body>
 </html>

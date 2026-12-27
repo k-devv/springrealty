@@ -4,92 +4,124 @@
 @section('page-title', 'Properties')
 
 @section('content')
-    {{-- Header --}}
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+    <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div>
-            <p class="text-sm text-slate-500">{{ $properties->total() }} properties total</p>
+            <span class="adm-eyebrow">Portfolio</span>
+            <h1 class="adm-page-title">Properties</h1>
+            <p class="adm-page-subtitle">Every active listing in one place. Create a property, update its story, and manage its images without leaving this workspace.</p>
         </div>
-        <a href="{{ route('admin.properties.create') }}" class="inline-flex items-center gap-2 bg-slate-900 text-white text-sm font-medium px-5 py-2.5 rounded-full hover:bg-slate-800 transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
-            Add Property
+        <a href="{{ route('admin.properties.create') }}" class="adm-btn adm-btn-primary">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            New Property
         </a>
     </div>
 
-    {{-- Filters --}}
-    <form method="GET" class="bg-white rounded-2xl border border-slate-100 p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6">
-        <input type="text" name="search" value="{{ request('search') }}" placeholder="Search properties..."
-               class="flex-1 bg-slate-50 border-0 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-slate-200 placeholder:text-slate-400">
-        <select name="type" class="bg-slate-50 border-0 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-slate-200">
-            <option value="">All Developments</option>
-            @foreach(['Jabali Towers', 'Porini Point', 'NEXT Amani', '156 Elara', 'Kijani Ridge', 'Silverhill', 'Unity Parkside'] as $dev)
-                <option value="{{ $dev }}" {{ request('type') == $dev ? 'selected' : '' }}>{{ $dev }}</option>
-            @endforeach
-        </select>
-        <select name="status" class="bg-slate-50 border-0 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-slate-200">
-            <option value="">All Status</option>
-            <option value="for_sale" {{ request('status') == 'for_sale' ? 'selected' : '' }}>For Sale</option>
-            <option value="for_rent" {{ request('status') == 'for_rent' ? 'selected' : '' }}>For Rent</option>
-            <option value="sold" {{ request('status') == 'sold' ? 'selected' : '' }}>Sold</option>
-        </select>
-        <button type="submit" class="bg-slate-900 text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-800 transition-colors">Search</button>
-    </form>
+    <div class="adm-card-flat mb-5 p-4">
+        <form method="GET" action="{{ route('admin.properties.index') }}" class="flex flex-col gap-3 lg:flex-row lg:items-end">
+            <div class="min-w-[13rem] flex-1">
+                <label for="filter-search" class="adm-label">Search</label>
+                <input id="filter-search" type="search" name="search" value="{{ request('search') }}" class="adm-input" placeholder="Title, description, address or developer">
+            </div>
+            <div class="lg:w-48">
+                <label for="filter-development" class="adm-label">Development</label>
+                <select id="filter-development" name="development" class="adm-select">
+                    <option value="">All developments</option>
+                    @foreach($developments as $development)
+                        <option value="{{ $development->id }}" {{ (string) request('development') === (string) $development->id ? 'selected' : '' }}>{{ $development->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="lg:w-40">
+                <label for="filter-unit" class="adm-label">Unit type</label>
+                <select id="filter-unit" name="unit_type" class="adm-select">
+                    <option value="">All unit types</option>
+                    @foreach($unitTypes as $value => $label)
+                        <option value="{{ $value }}" {{ request('unit_type') === $value ? 'selected' : '' }}>{{ $label }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="lg:w-36">
+                <label for="filter-status" class="adm-label">Status</label>
+                <select id="filter-status" name="status" class="adm-select">
+                    <option value="">Any status</option>
+                    @foreach($statuses as $value => $label)
+                        <option value="{{ $value }}" {{ request('status') === $value ? 'selected' : '' }}>{{ $label }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="submit" class="adm-btn adm-btn-secondary">Apply filters</button>
+                @if(request()->filled('search') || request()->filled('development') || request()->filled('unit_type') || request()->filled('status'))
+                    <a href="{{ route('admin.properties.index') }}" class="adm-btn adm-btn-ghost">Clear</a>
+                @endif
+            </div>
+        </form>
+    </div>
 
-    {{-- Properties list --}}
-    @if($properties->count() > 0)
-        <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden">
-            <div class="overflow-x-auto">
-                <table class="w-full">
+    <div class="adm-card overflow-hidden">
+        @if($properties->count() > 0)
+            <div class="adm-table-wrap">
+                <table class="adm-table">
                     <thead>
-                        <tr class="text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                            <th class="px-6 py-4">Property</th>
-                            <th class="px-6 py-4 hidden sm:table-cell">Development</th>
-                            <th class="px-6 py-4">Status</th>
-                            <th class="px-6 py-4 hidden md:table-cell">Price</th>
-                            <th class="px-6 py-4 text-right">Actions</th>
+                        <tr>
+                            <th>Property</th>
+                            <th class="hidden lg:table-cell">Development</th>
+                            <th>Type &amp; status</th>
+                            <th>Price</th>
+                            <th class="hidden xl:table-cell">Updated</th>
+                            <th class="text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-50">
+                    <tbody>
                         @foreach($properties as $property)
-                            <tr class="hover:bg-slate-50/50 transition-colors">
-                                <td class="px-6 py-4">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-11 h-11 rounded-xl overflow-hidden bg-slate-100 shrink-0">
-                                            @if($property->images->first())
-                                                <img src="{{ asset('storage/' . $property->images->first()->image) }}" class="w-full h-full object-cover">
-                                            @else
-                                                <div class="w-full h-full flex items-center justify-center text-slate-300">
-                                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                                                </div>
-                                            @endif
-                                        </div>
-                                        <div>
-                                            <p class="text-sm font-semibold line-clamp-1">{{ $property->title }}</p>
-                                            <p class="text-xs text-slate-400">{{ $property->city }}</p>
+                            @php
+                                $thumb = $property->displayImageUrl();
+                                $statusClass = match($property->status) {
+                                    'for_sale' => 'adm-badge-success',
+                                    'for_rent' => 'adm-badge-info',
+                                    'sold' => 'adm-badge-neutral',
+                                    default => 'adm-badge-neutral',
+                                };
+                            @endphp
+                            <tr>
+                                <td>
+                                    <div class="flex min-w-[17rem] items-center gap-3">
+                                        @if($thumb)
+                                            <img src="{{ $thumb }}" alt="" class="adm-thumb">
+                                        @else
+                                            <span class="adm-placeholder">
+                                                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5M4.5 21V8.25L12 3l7.5 5.25V21"/></svg>
+                                            </span>
+                                        @endif
+                                        <div class="min-w-0">
+                                            <a href="{{ route('admin.properties.edit', $property) }}" class="adm-table-title block no-underline hover:underline" style="color: var(--adm-ink)">{{ $property->title }}</a>
+                                            <p class="adm-table-meta">{{ $property->address ?: $property->development?->name }}</p>
                                         </div>
                                     </div>
                                 </td>
-                                <td class="px-6 py-4 hidden sm:table-cell">
-                                    <span class="text-sm text-slate-600 capitalize">{{ $property->property_type }}</span>
+                                <td class="hidden lg:table-cell">
+                                    <span class="block text-sm font-medium" style="color: var(--adm-ink)">{{ $property->development?->name ?? '—' }}</span>
+                                    <span class="adm-table-meta block">{{ $property->development?->developer }}</span>
                                 </td>
-                                <td class="px-6 py-4">
-                                    <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold {{ $property->status === 'for_sale' ? 'bg-emerald-50 text-emerald-700' : ($property->status === 'for_rent' ? 'bg-blue-50 text-blue-700' : 'bg-slate-100 text-slate-600') }}">
-                                        {{ ucfirst(str_replace('_', ' ', $property->status)) }}
-                                    </span>
+                                <td>
+                                    <div class="flex flex-col items-start gap-1.5">
+                                        <span class="adm-badge {{ $statusClass }}">{{ $statuses[$property->status] ?? ucfirst(str_replace('_', ' ', $property->status)) }}</span>
+                                        <span class="text-xs">{{ $property->unit_type ? ($unitTypes[$property->unit_type] ?? ucfirst(str_replace('-', ' ', $property->unit_type))) : '—' }}</span>
+                                    </div>
                                 </td>
-                                <td class="px-6 py-4 hidden md:table-cell">
-                                    <span class="text-sm font-semibold">KES {{ number_format($property->price) }}</span>
+                                <td>
+                                    <span class="whitespace-nowrap text-sm font-semibold" style="color: var(--adm-ink)">KES {{ number_format((float) $property->price) }}</span>
                                 </td>
-                                <td class="px-6 py-4">
+                                <td class="hidden xl:table-cell">
+                                    <span class="whitespace-nowrap">{{ $property->updated_at?->diffForHumans() ?? '—' }}</span>
+                                </td>
+                                <td>
                                     <div class="flex items-center justify-end gap-2">
-                                        <a href="{{ route('admin.properties.edit', $property) }}" class="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                                        </a>
-                                        <form method="POST" action="{{ route('admin.properties.destroy', $property) }}" onsubmit="return confirm('Delete this property?')" class="inline">
+                                        <a href="{{ route('admin.properties.edit', $property) }}" class="adm-btn adm-btn-secondary adm-btn-sm">Edit</a>
+                                        <form method="POST" action="{{ route('admin.properties.destroy', $property) }}" onsubmit="return confirm('Delete this property and its images? This cannot be undone.')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                                            </button>
+                                            <button type="submit" class="adm-btn adm-btn-danger adm-btn-sm">Delete</button>
                                         </form>
                                     </div>
                                 </td>
@@ -98,20 +130,21 @@
                     </tbody>
                 </table>
             </div>
-
-            {{-- Pagination --}}
-            @if($properties->hasPages())
-                <div class="px-6 py-4 border-t border-slate-100">
-                    {{ $properties->links() }}
+            {{ $properties->onEachSide(1)->links('admin.components.pagination') }}
+        @else
+            <div class="adm-empty">
+                <span class="adm-empty-icon">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m4.5-6H16.5m-1.5 3H16.5m-1.5 3H16.5M9 21v-3.75a1.5 1.5 0 011.5-1.5h3a1.5 1.5 0 011.5 1.5V21"/></svg>
+                </span>
+                <h2 class="adm-card-title">{{ request()->filled('search') || request()->filled('development') || request()->filled('unit_type') || request()->filled('status') ? 'No properties match those filters' : 'No properties yet' }}</h2>
+                <p class="adm-card-note mb-5 max-w-md">Clear the filters to see everything again, or add a new listing to the portfolio.</p>
+                <div class="flex flex-wrap justify-center gap-2">
+                    @if(request()->filled('search') || request()->filled('development') || request()->filled('unit_type') || request()->filled('status'))
+                        <a href="{{ route('admin.properties.index') }}" class="adm-btn adm-btn-secondary">Clear filters</a>
+                    @endif
+                    <a href="{{ route('admin.properties.create') }}" class="adm-btn adm-btn-primary">Add a property</a>
                 </div>
-            @endif
-        </div>
-    @else
-        <div class="bg-white rounded-3xl border border-slate-100 p-16 text-center">
-            <p class="text-slate-400 text-lg mb-4">No properties found.</p>
-            <a href="{{ route('admin.properties.create') }}" class="inline-flex items-center gap-2 bg-slate-900 text-white text-sm font-medium px-5 py-2.5 rounded-full hover:bg-slate-800 transition-colors">
-                Add Your First Property
-            </a>
-        </div>
-    @endif
+            </div>
+        @endif
+    </div>
 @endsection

@@ -47,6 +47,19 @@ return [
             'report' => false,
         ],
 
+        /*
+         * Canonical public image disk. No symlink is required: files are served
+         * directly from public/images and the DB stores "images/..." paths.
+         */
+        'images' => [
+            'driver' => 'local',
+            'root' => public_path('images'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/images',
+            'visibility' => 'public',
+            'throw' => true,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

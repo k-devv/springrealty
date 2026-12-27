@@ -1,67 +1,14 @@
 @extends('realestate.layout.app')
 
-@section('seoTitle', $property->title . ' | ' . $property->developer . ' — Spring Realty')
-@section('seoDescription', $property->title . ' in Tatu City, Nairobi. ' . ($property->bedrooms ? $property->bedrooms . ' beds, ' : '') . ($property->bathrooms ? $property->bathrooms . ' baths, ' : '') . ($property->size_sqm ? $property->size_sqm . ' sqm. ' : '') . 'From KES ' . number_format($property->price) . '. Developer: ' . $property->developer . '. Payment plan available.')
-@section('seoImage', $property->images->first() ? (str_starts_with($property->images->first()->image, 'http') ? $property->images->first()->image : asset('storage/' . $property->images->first()->image)) : 'https://springreallty.com/images/og-default.jpg')
+@section('seoTitle', $property->title . ' | ' . $property->development?->developer . ' — Spring Realty')
+@section('seoDescription', $property->title . ' in Tatu City, Nairobi. ' . ($property->bedrooms ? $property->bedrooms . ' beds, ' : '') . ($property->bathrooms ? $property->bathrooms . ' baths, ' : '') . ($property->size_sqm ? $property->size_sqm . ' sqm. ' : '') . 'From KES ' . number_format($property->price) . '. Developer: ' . $property->development?->developer . '. Payment plan available.')
+@section('seoImage', $property->images->first()?->url() ?: 'https://springreallty.com/images/og-default.jpg')
 @section('seoUrl', url()->current())
 @section('seoType', 'article')
 
 @php
-    // Fallback images for developments (same as property-card.blade.php)
-    $developmentImages = [
-        'Jabali Towers' => [
-            'https://jabalitowers.com/wp-content/uploads/2025/11/jpeg-optimizer_residenceimg.png',
-            'https://jabalitowers.com/wp-content/uploads/2026/03/elevations-scaled.jpg',
-        ],
-        'NEXT Amani' => [
-            'https://static.tildacdn.one/tild3630-3833-4363-b161-356537633231/33.png',
-            'https://static.tildacdn.one/tild3036-3033-4465-b239-356638616531/_2025-11-20_12454037.png',
-        ],
-        'Porini Point' => [
-            'https://www.tatucity.com/wp-content/uploads/2025/11/251110_FINAL_Aerial1_PORINI-POINT-scaled.jpg',
-            'https://jabalitowers.com/wp-content/uploads/2025/12/251110_TATU-CreatShot03-PORINI-POINT.jpg',
-        ],
-        '156 Elara' => [
-            'https://i.roamcdn.net/prop/brk/gallery-main-900w-watermark/d7ec6b3eb3b9073932595d86e0fb032e/-eyJvdyI6IkNBUlRJRVIgQ0FSVEVSIFJFQUxUT1JTIn0%3D/prod-property-core-backend-media-brk/9543386/377b65f0-79b0-428e-954e-2defb7bc0e82.jpeg',
-            'https://i.roamcdn.net/prop/brk/gallery-main-900w-watermark/ff74fb59a510953c5610f081af041e77/-/prod-property-core-backend-media-brk/9543389/4c345090-e59a-46ac-8f5a-509c68c53dc3.jpeg',
-            'https://i.roamcdn.net/prop/brk/gallery-main-900w-watermark/51bb650110f0af1a33d8665a2e79de64/-/prod-property-core-backend-media-brk/9543392/fdaa248d-6d28-4e11-b553-188b0f24bc3c.jpeg',
-            'https://i.roamcdn.net/prop/brk/gallery-main-900w-watermark/0fc67d1a2383b4f5bc43b8f383ac409a/-/prod-property-core-backend-media-brk/9543395/c45a8836-42a9-4905-8af6-38d63b415ce9.jpeg',
-            'https://i.roamcdn.net/prop/brk/gallery-main-900w-watermark/a359d48d94178d74d5c4169f342f0f3f/-/prod-property-core-backend-media-brk/9543398/0b143b06-0f35-4369-ac7c-1c123793578e.jpeg',
-            'https://i.roamcdn.net/prop/brk/gallery-main-900w-watermark/3dc9df31a530a72579b8ad6670248c36/-/prod-property-core-backend-media-brk/9543401/22eca43e-0127-4b1b-8365-52d8da00857b.jpeg',
-        ],
-        'Kijani Ridge' => [
-            'https://www.tatucity.com/wp-content/uploads/WhatsApp-Image-2024-10-30-at-22.14.11-3-1600x900.jpeg',
-            'https://www.tatucity.com/wp-content/uploads/Kijani-Ridge-R223-Twilight-Shot-1600x900.jpeg',
-        ],
-        'Silverhill' => [
-            'https://unityhomes.co.ke/wp-content/uploads/2026/06/Silver-Hill_exterior_neighbourhood-view_web_header.webp',
-            'https://unityhomes.co.ke/wp-content/uploads/2026/01/Silver-Hill-Clubhouse-Aerial-Shot-1024x576.webp',
-            'https://unityhomes.co.ke/wp-content/uploads/2026/06/Silver-Hill_Front-view_i_web_header.webp',
-            'https://unityhomes.co.ke/wp-content/uploads/2026/06/Silver-Hill_Staircase-1024x1024.webp',
-            'https://unityhomes.co.ke/wp-content/uploads/2026/01/Silver-Hill-Aerial-view-render-scaled.webp',
-        ],
-        'Unity Parkside' => [
-            'https://unityhomes.co.ke/wp-content/uploads/2025/07/Unity-Parkside_Central-Park_exterior-view_dusk.webp',
-            'https://unityhomes.co.ke/wp-content/uploads/2025/07/Unity-Parkside_Exterior-1-scaled.webp',
-            'https://unityhomes.co.ke/wp-content/uploads/2025/07/Unity-Parkside_swimming-pool_exterior-view-scaled.webp',
-            'https://unityhomes.co.ke/wp-content/uploads/2025/07/Unity-Parkside_development-view-scaled.webp',
-            'https://unityhomes.co.ke/wp-content/uploads/2025/07/Unity-Parkside_Interior_primary-suite_v2-1-scaled.webp',
-        ],
-    ];
-    
-    $dev = $property->property_type ?? 'Jabali Towers';
-    $fallbackImages = $developmentImages[$dev] ?? $developmentImages['Jabali Towers'];
-    
-    // Check if property has images in database
     $hasDbImages = $property->images->count() > 0;
-    
-    // Get the display image - use same logic as property card to ensure consistency
-    if ($hasDbImages) {
-        $displayImages = $property->images;
-    } else {
-        // Use fallback image based on property ID (same as card)
-        $fallbackImage = $fallbackImages[$property->id % count($fallbackImages)];
-    }
+    $fallbackImage = $property->fallbackImageUrl();
 @endphp
 
 @section('content')
@@ -79,7 +26,7 @@
                 {{-- Property has images in database - show them --}}
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3 rounded-3xl overflow-hidden md:h-[480px]" id="gallery">
                     <div class="md:col-span-2 relative aspect-[16/10] md:aspect-auto md:h-full overflow-hidden cursor-pointer group" onclick="openLightbox(0)">
-                        <img src="{{ str_starts_with($property->images->first()->image, 'http') ? $property->images->first()->image : asset('storage/' . $property->images->first()->image) }}" alt="{{ $property->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <img src="{{ $property->images->first()->url() }}" alt="{{ $property->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                         <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors"></div>
                         @if($property->images->count() > 1)
                             <span class="absolute bottom-4 left-4 bg-black/60 backdrop-blur text-white text-xs font-semibold px-3 py-1.5 rounded-full">
@@ -90,7 +37,7 @@
                     <div class="hidden md:grid grid-rows-2 gap-3 h-full min-h-0">
                         @foreach($property->images->slice(1, 2) as $i => $img)
                             <div class="relative overflow-hidden min-h-0 cursor-pointer group" onclick="openLightbox({{ $i + 1 }})">
-                                <img src="{{ str_starts_with($img->image, 'http') ? $img->image : asset('storage/' . $img->image) }}" alt="{{ $property->title }} photo {{ $i + 2 }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                <img src="{{ $img->url() }}" alt="{{ $property->title }} photo {{ $i + 2 }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                                 <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors"></div>
                                 @if($i === 1 && $property->images->count() > 3)
                                     <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
@@ -117,7 +64,7 @@
             <div class="max-w-7xl mx-auto">
                 <div class="rounded-3xl overflow-hidden bg-black">
                     <video controls playsinline preload="metadata" class="w-full max-h-[560px] object-contain bg-black"
-                           @if($property->images->count()) poster="{{ str_starts_with($property->images->first()->image, 'http') ? $property->images->first()->image : asset('storage/'.$property->images->first()->image) }}" @endif>
+                           @if($property->images->count()) poster="{{ $property->images->first()->url() }}" @endif>
                         <source src="{{ str_starts_with($property->video_url, 'http') ? $property->video_url : asset('storage/'.$property->video_url) }}" type="video/mp4">
                     </video>
                 </div>
@@ -134,7 +81,7 @@
                 {{-- Title & meta --}}
                 <div>
                     <div class="flex items-center gap-3 mb-3">
-                        <span class="bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase">{{ $property->developer }}</span>
+                        <span class="bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase">{{ $property->development?->developer }}</span>
                         @if($property->is_featured_development)
                             <span class="bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-full">Featured</span>
                         @endif
@@ -244,7 +191,7 @@
     @if($relatedProperties->count() > 0)
         <section class="py-12 px-4 md:px-8">
             <div class="max-w-7xl mx-auto">
-                <h2 class="font-display text-2xl font-bold mb-6">More from {{ $property->property_type }}</h2>
+                <h2 class="font-display text-2xl font-bold mb-6">More from {{ $property->development?->name }}</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     @foreach($relatedProperties as $related)
                         @include('realestate.components.property-card', ['property' => $related])
@@ -274,9 +221,7 @@
 
 @section('head')
 @php
-    $primaryImage = $property->images->first()
-        ? (str_starts_with($property->images->first()->image, 'http') ? $property->images->first()->image : asset('storage/' . $property->images->first()->image))
-        : 'https://springreallty.com/images/og-default.jpg';
+    $primaryImage = $property->images->first()?->url() ?: 'https://springreallty.com/images/og-default.jpg';
 
     $jsonLd = [
         [
@@ -285,7 +230,7 @@
             'name' => $property->title,
             'description' => $property->description ?? $property->title . ' in Tatu City, Nairobi',
             'image' => $primaryImage,
-            'brand' => ['@type' => 'Brand', 'name' => $property->developer],
+            'brand' => ['@type' => 'Brand', 'name' => $property->development?->developer],
             'offers' => [
                 '@type' => 'Offer',
                 'price' => $property->price,
@@ -316,7 +261,7 @@
 @section('scripts')
 @if($property->images->count() > 0)
 <script>
-    const images = {!! json_encode($property->images->map(fn($img) => str_starts_with($img->image, 'http') ? $img->image : asset('storage/' . $img->image))) !!};
+    const images = {!! json_encode($property->images->map(fn($img) => $img->url())) !!};
     let currentIndex = 0;
 
     function openLightbox(index) {

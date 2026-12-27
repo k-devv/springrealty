@@ -1,0 +1,219 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Development;
+use App\Models\Property;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Tests\TestCase;
+
+class PropertyCrudTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private User $admin;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Storage::fake('images');
+        $this->admin = User::factory()->create(['is_admin' => true]);
+        $this->actingAs($this->admin);
+    }
+
+    public function test_the_property_list_paginates_with_twelve_per_page(): void
+    {
+        $development = Development::firstOrFail();
+
+        for ($i = 1; $i <= 13; $i++) {
+            $this->makeProperty($development, ['title' => 'Listed Home '.$i]);
+        }
+
+        $pageOne = $this->get(route('admin.properties.index'));
+        $pageOne->assertOk()
+            ->assertSee('Showing 1–12 of 13')
+            ->assertSee('aria-label="Go to page 2"', false);
+        $this->assertCount(12, $pageOne->viewData('properties')->items());
+
+        $pageTwo = $this->get(route('admin.properties.index', ['page' => 2]));
+        $pageTwo->assertOk()->assertSee('Showing 13–13 of 13');
+        $this->assertCount(1, $pageTwo->viewData('properties')->items());
+    }
+
+    public function test_a_property_can_be_created_with_clean_features_and_images(): void
+    {
+        $development = Development::where('slug', 'jabali-towers')->firstOrFail();
+
+        $response = $this->post(route('admin.properties.store'), $this->payload($development, [
+            'key_features' => "Pool, Gym\nGarden | Parking",
+            'images' => [
+                UploadedFile::fake()->image('one.jpg', 1200, 800),
+                UploadedFile::fake()->image('two.jpg', 1200, 800),
+            ],
+        ]));
+
+        $property = Property::firstOrFail();
+        $response->assertRedirect(route('admin.properties.edit', $property));
+
+        $this->assertSame($development->id, $property->development_id);
+        $this->assertSame(['Pool', 'Gym', 'Garden', 'Parking'], $property->key_features);
+        $this->assertSame('jabali-towers-studio-apartment', $property->slug);
+        $this->assertSame(2, $property->images()->count());
+
+        foreach ($property->images as $image) {
+            $this->assertStringStartsWith(
+                'images/properties/'.$property->id.'-'.$property->slug.'/gallery/image-',
+                $image->path,
+            );
+            Storage::disk('images')->assertExists(Str::after($image->path, 'images/'));
+        }
+    }
+
+    public function test_edit_page_renders_for_both_legacy_pipe_strings_and_json_features(): void
+    {
+        $development = Development::firstOrFail();
+
+        $legacy = $this->makeProperty($development, ['title' => 'Legacy Features Home']);
+        DB::table('properties')->where('id', $legacy->id)->update(['key_features' => 'One|Two|Three']);
+
+        $modern = $this->makeProperty($development, [
+            'title' => 'Modern Features Home',
+            'key_features' => ['Alpha', 'Beta'],
+        ]);
+
+        $this->get(route('admin.properties.edit', $legacy))
+            ->assertOk()
+            ->assertSee('One, Two, Three');
+
+        $this->get(route('admin.properties.edit', $modern))
+            ->assertOk()
+            ->assertSee('Alpha, Beta');
+    }
+
+    public function test_updating_a_property_reorders_removes_and_adds_images(): void
+    {
+        $development = Development::where('slug', 'jabali-towers')->firstOrFail();
+        $otherDevelopment = Development::where('slug', 'next-amani')->firstOrFail();
+
+        $this->post(route('admin.properties.store'), $this->payload($development, [
+            'images' => [
+                UploadedFile::fake()->image('first.jpg', 1200, 800),
+                UploadedFile::fake()->image('second.jpg', 1200, 800),
+            ],
+        ]))->assertSessionHasNoErrors();
+
+        $property = Property::firstOrFail();
+        [$first, $second] = $property->images()->get()->all();
+
+        $response = $this->put(route('admin.properties.update', $property), $this->payload($otherDevelopment, [
+            'title' => 'Updated Jabali Home',
+            'unit_type' => '2-bedroom',
+            'key_features' => 'Breakfast bar, Private terrace',
+            'remove_images' => [$first->id],
+            'image_order' => [$second->id => 1],
+            'images' => [UploadedFile::fake()->image('third.jpg', 1200, 800)],
+        ]));
+
+        $response->assertRedirect(route('admin.properties.edit', $property));
+        $property->refresh();
+
+        $this->assertSame('Updated Jabali Home', $property->title);
+        $this->assertSame($otherDevelopment->id, $property->development_id);
+        $this->assertSame('2-bedroom', $property->unit_type);
+        $this->assertSame(['Breakfast bar', 'Private terrace'], $property->key_features);
+
+        $remaining = $property->images()->get();
+        $this->assertCount(2, $remaining);
+        $this->assertSame($second->id, $remaining[0]->id);
+        $this->assertSame(1, $remaining[0]->position);
+        $this->assertSame(2, $remaining[1]->position);
+        $this->assertNotSame($second->id, $remaining[1]->id);
+
+        Storage::disk('images')->assertMissing(Str::after($first->path, 'images/'));
+        Storage::disk('images')->assertExists(Str::after($second->path, 'images/'));
+        Storage::disk('images')->assertExists(Str::after($remaining[1]->path, 'images/'));
+    }
+
+    public function test_deleting_a_property_removes_rows_and_only_local_image_files(): void
+    {
+        $development = Development::firstOrFail();
+        $property = $this->makeProperty($development, ['title' => 'Delete Me']);
+
+        $localPath = 'images/properties/'.$property->id.'-'.$property->slug.'/gallery/image-test.jpg';
+        $relative = Str::after($localPath, 'images/');
+        Storage::disk('images')->put($relative, 'fake-image-bytes');
+        $property->images()->create(['path' => $localPath, 'position' => 1]);
+        $property->images()->create(['path' => 'https://example.com/remote.jpg', 'position' => 2]);
+
+        $this->delete(route('admin.properties.destroy', $property))
+            ->assertRedirect(route('admin.properties.index'));
+
+        $this->assertDatabaseMissing('properties', ['id' => $property->id]);
+        $this->assertDatabaseCount('property_images', 0);
+        Storage::disk('images')->assertMissing($relative);
+    }
+
+    public function test_invalid_unit_types_are_rejected_without_creating_a_listing(): void
+    {
+        $development = Development::firstOrFail();
+
+        $this->from(route('admin.properties.create'))
+            ->post(route('admin.properties.store'), $this->payload($development, ['unit_type' => '4-Bedroom']))
+            ->assertRedirect(route('admin.properties.create'))
+            ->assertSessionHasErrors('unit_type');
+
+        $this->assertDatabaseCount('properties', 0);
+    }
+
+    /**
+     * @param  array<string, mixed>  $overrides
+     * @return array<string, mixed>
+     */
+    private function payload(Development $development, array $overrides = []): array
+    {
+        return array_merge([
+            'development_id' => $development->id,
+            'title' => 'Jabali Towers — Studio Apartment',
+            'description' => 'A calm apartment with generous light.',
+            'price' => 6100000,
+            'address' => 'Tatu City Central, Kiambu County',
+            'city' => 'Tatu City',
+            'unit_type' => 'studio',
+            'status' => 'for_sale',
+            'bedrooms' => 0,
+            'bathrooms' => 1,
+            'square_feet' => 796,
+            'size_sqm' => 74,
+            'completion_date' => 'Q4 2028',
+            'payment_plan' => '10% deposit, balance over 36 months.',
+            'brochure_url' => 'https://example.com/brochure.pdf',
+            'video_url' => 'https://example.com/tour.mp4',
+            'key_features' => 'Open layout, Balcony',
+            'year_built' => 2026,
+            'featured' => '1',
+            'is_featured_development' => '0',
+        ], $overrides);
+    }
+
+    /**
+     * @param  array<string, mixed>  $overrides
+     */
+    private function makeProperty(Development $development, array $overrides = []): Property
+    {
+        return Property::create(array_merge([
+            'development_id' => $development->id,
+            'title' => 'Sample Property',
+            'description' => 'A sample listing.',
+            'price' => 5000000,
+            'status' => 'for_sale',
+            'unit_type' => 'studio',
+            'city' => 'Tatu City',
+        ], $overrides));
+    }
+}

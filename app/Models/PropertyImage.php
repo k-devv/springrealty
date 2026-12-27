@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\ImageStore;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -9,8 +10,15 @@ class PropertyImage extends Model
 {
     protected $fillable = [
         'property_id',
-        'image',
+        'path',
+        'alt_text',
+        'position',
     ];
+
+    protected function casts(): array
+    {
+        return ['position' => 'integer'];
+    }
 
     /**
      * Get the property that owns the image.
@@ -18,5 +26,10 @@ class PropertyImage extends Model
     public function property(): BelongsTo
     {
         return $this->belongsTo(Property::class);
+    }
+
+    public function url(): ?string
+    {
+        return app(ImageStore::class)->url($this->path);
     }
 }
